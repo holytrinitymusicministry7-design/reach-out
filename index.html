@@ -3,21 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chordbook</title>
+<title>REACH-OUT</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Chordbook">
+<meta name="apple-mobile-web-app-title" content="REACH-OUT">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script>try{var __t=localStorage.getItem("chordbook:v1:theme");if(__t)document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
+<script>try{var __t=localStorage.getItem("chordbook:v1:theme");if(__t)document.documentElement.setAttribute("data-theme",__t)}catch(e){}
+try{var __s=JSON.parse(localStorage.getItem("chordbook:v1:sb")||"{}");if(!(__s.uid&&__s.email))document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script>
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mut:#6e6e73;--line:#e5e5ea;--line-strong:#d2d2d7;--fill:rgba(120,120,128,.14);--acc:#2f5d50;--accink:#fff;--bar:#fbfbfd;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mut:#98989d;--line:#38383a;--line-strong:#48484a;--fill:rgba(120,120,128,.32);--acc:#6fb8a4;--accink:#102019;--bar:#2c2c2e;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mut:#98989d;--line:#38383a;--line-strong:#48484a;--fill:rgba(120,120,128,.32);--acc:#6fb8a4;--accink:#102019;--bar:#2c2c2e;color-scheme:dark}
+/* ---------- Login gate ---------- */\n
+
+.ag-card{max-width:440px}
+.ag-brand{margin-bottom:30px}
+.ag-wordstage{min-height:clamp(58px,10vw,88px);display:flex;align-items:center;justify-content:center;overflow:visible}
+.ag-brand h1.ag-word{font-family:var(--font);font-size:clamp(32px,7vw,54px);font-weight:700;letter-spacing:-.011em;line-height:1.15;margin:0;color:var(--ink);opacity:1;transform:translateY(0);transition:opacity .42s ease,transform .42s cubic-bezier(.2,.75,.25,1);white-space:nowrap}
+.ag-brand h1.ag-word.is-changing{opacity:0;transform:translateY(12px) scale(.985)}
+.ag-tagline{font-family:var(--font)!important;font-size:10px!important;letter-spacing:.16em;margin:10px 0 0!important;color:var(--mut)!important}
+.ag-mission{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:17px auto 0;color:var(--mut);font-size:9px;font-weight:750;letter-spacing:.12em}
+.ag-mission i{display:block;width:3px;height:3px;border-radius:50%;background:var(--acc);opacity:.8}
+@media(prefers-reduced-motion:reduce){.ag-brand h1.ag-word{transition:none}}
+
+#authGate{display:none;position:fixed;inset:0;z-index:100000;background:#fff;color:#202124;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
+html.gated #authGate{display:flex}
+html.gated body>*:not(#authGate):not(script):not(style){display:none!important}
+.ag-card{width:100%;max-width:380px;margin:auto}
+.ag-brand{text-align:center;margin-bottom:26px}
+.ag-brand h1{margin:0;font-size:36px;font-weight:750;letter-spacing:-.03em;line-height:1.1}
+.ag-brand p{margin:8px 0 0;color:var(--mut);font-size:15px}
+.ag-form{background:transparent;border:0;border-radius:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ag-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--mut)}
+.ag-form input{padding:12px 13px;font-weight:400;color:var(--ink);border-radius:18px}
+.ag-pw{position:relative;display:block}
+.ag-pw input{padding-right:58px}
+.ag-pw button{position:absolute;right:7px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:40px;height:40px;min-height:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mut);box-shadow:none;cursor:pointer}.ag-pw button svg{width:22px;height:22px;display:block}
+.ag-form button.p{width:100%;padding:13px;font-size:16px;margin-top:4px;border-radius:18px}
+.ag-form button.p:disabled{opacity:.6;cursor:default}
+.ag-msg:empty{display:none}
+.ag-msg{margin:0;font-size:13.5px;line-height:1.35;text-align:center;color:var(--mut)}
+.ag-msg.err{color:#b3402f}
+:root[data-theme="dark"] .ag-msg.err{color:#ff8a7a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ag-msg.err{color:#ff8a7a}}
+.ag-foot{margin:14px 6px 0;text-align:center;color:var(--mut);font-size:13px}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 html.no-pull,html.no-pull body{overscroll-behavior-y:contain}
@@ -1060,6 +1094,14 @@ input[type=checkbox],input[type=radio],input[type=range]{padding:0;border:0;back
 .tag-drop{position:absolute;right:0;top:calc(100% + 6px);width:min(340px,calc(100vw - 28px));z-index:50;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.2);padding:10px}.tag-drop #tdQ{margin-bottom:6px}.td-sec{margin-bottom:10px}.td-sl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:2px 4px 6px}.td-tl{margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}.td-seg button{white-space:nowrap}
 .td-list{max-height:min(50vh,320px);overflow:auto;overscroll-behavior:contain}.td-opt{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:9px 6px;border-radius:8px}.td-opt:hover{background:var(--fill)}.td-box{width:20px;height:20px;border:1.5px solid var(--line-strong);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}.td-opt.on .td-box{background:var(--acc);border-color:var(--acc);color:var(--accink)}.td-n{flex:1;min-width:0}.td-opt small{color:var(--mut)}.td-auto{display:block;width:100%;margin-top:8px;border:0;background:var(--fill);color:var(--acc);font-weight:600;font-size:14px;border-radius:12px;padding:10px 12px;min-height:0;height:auto;text-align:center}
 .td-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+
+/* Simple login branding */
+.ag-simple-brand{ text-align:center; margin-bottom:22px; }
+.ag-simple-brand .ag-welcome{ margin:0; text-align:center; font-family:var(--font); font-size:clamp(25px,6vw,32px); font-weight:750; letter-spacing:-.025em; line-height:1.12; color:var(--ink); }
+.ag-simple-brand .ag-welcome-kicker{ display:block; margin-bottom:4px; font-size:clamp(11px,2.8vw,14px); font-weight:600; letter-spacing:.14em; line-height:1.3; }
+.ag-simple-brand .ag-welcome-name{ display:block; }
+.ag-simple-brand .ag-tagline{ margin:2px 0 0!important; text-align:center; color:var(--mut); font-family:inherit; font-size:15px; font-weight:400; letter-spacing:normal; line-height:1.4; }
+
 </style>
 <style>
 .gtag{margin-left:auto;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em;background:var(--fill);color:var(--acc);flex:none}
@@ -1311,6 +1353,20 @@ html.perf-view .song-tempo,html.perf-view #sw_status{display:none!important}
 </style>
 </head>
 <body>
+<div id="authGate" role="dialog" aria-label="Sign in to REACH-OUT"><div class="ag-card">
+<div class="ag-brand ag-simple-brand">
+  <h1 class="ag-welcome"><span class="ag-welcome-kicker">WELCOME TO</span><span class="ag-welcome-name">REACH-OUT</span></h1>
+  <p class="ag-tagline">A Ministry with a Mission</p>
+</div>
+<form class="ag-form" id="agForm" novalidate>
+<label for="agEm">Email<input id="agEm" type="email" inputmode="email" placeholder="you@example.com" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+<label for="agPw">Password<span class="ag-pw"><input id="agPw" type="password" placeholder="Password" autocomplete="current-password"><button type="button" id="agShow" aria-label="Show password" title="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg></button></span></label>
+<p class="ag-msg" id="agMsg" role="alert" aria-live="polite"></p>
+<button type="submit" class="p" id="agBtn">Sign in</button>
+</form>
+<p class="ag-foot">Accounts are created by your church administrator.</p>
+</div></div>
+
 <div class="wrap" id="app"></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -1833,7 +1889,7 @@ function pbLoadInst(inst,kind){
       var rs=[];Object.keys(e.b).forEach(function(k){try{var bf=e.b[k],d=bf.getChannelData(0),n=Math.min(d.length,Math.floor(bf.sampleRate*.5)),sum=0;for(var q=0;q<n;q++)sum+=d[q]*d[q];if(n)rs.push(Math.sqrt(sum/n))}catch(x){}});
       rs.sort(function(x,y){return x-y});e.rms=rs.length?Math.max(rs[Math.floor(rs.length/2)],.003):.05;e.k=kind;
       e.state="ready";
-    }catch(err){e.state="error";e.at=Date.now();console.warn("Chordbook: could not load MusyngKite "+inst,err)}
+    }catch(err){e.state="error";e.at=Date.now();console.warn("REACH-OUT: could not load MusyngKite "+inst,err)}
   })();
   return e.p;
 }
@@ -2595,10 +2651,43 @@ async function sbSign(mode){
   var cred=await FBAUTH.signInWithEmailAndPassword(em,pw),user=cred.user;
   SB={uid:user.uid,email:user.email||em,rt:"firebase"};
   var ok=await refreshProfile(user);
-  if(!ok){try{await FBAUTH.signOut()}catch(x){}SB={};sbSave();status("This account isn't approved for Chordbook, or it was disabled. Ask your administrator.");draw();return}
+  if(!ok){try{await FBAUTH.signOut()}catch(x){}SB={};sbSave();status("This account isn't approved for REACH-OUT, or it was disabled. Ask your administrator.");draw();return}
   sbSave();syncMsg=roleLabel();draw();startLive();
  }catch(e){status(/wrong-password|invalid-credential|user-not-found/i.test(e.code||"")?"Wrong email or password.":"Sign-in failed: "+String(e.message||e).slice(0,160))}
 }
+
+/* ---------- Login gate: nothing in the app is reachable until someone is signed in ---------- */
+function gateSync(){var on=!isSignedIn();document.documentElement.classList.toggle("gated",on);return on}
+function gateSay(t,isErr){var m=document.getElementById("agMsg");if(!m)return;m.textContent=t||"";m.className="ag-msg"+(t&&isErr!==false?" err":"")}
+async function gateSignIn(ev){
+ if(ev)ev.preventDefault();
+ var em=document.getElementById("agEm"),pw=document.getElementById("agPw"),btn=document.getElementById("agBtn");
+ var e1=em.value.trim(),p1=pw.value;
+ if(!e1||!p1){gateSay("Enter your email and password.");return}
+ if(!FBAUTH){gateSay("Sign-in isn't available right now. Check your connection and reload the page.");return}
+ if(!navigator.onLine){gateSay("You're offline. Connect to the internet to sign in.");return}
+ btn.disabled=true;btn.textContent="Signing in\u2026";gateSay("");
+ try{
+  var cred=await FBAUTH.signInWithEmailAndPassword(e1,p1),user=cred.user;
+  SB={uid:user.uid,email:user.email||e1,rt:"firebase"};
+  var ok=await refreshProfile(user);
+  if(!ok){try{await FBAUTH.signOut()}catch(x){}SB={};sbSave();gateSay("This account isn't approved for REACH-OUT, or it was disabled. Ask your administrator.");return}
+  sbSave();syncMsg=roleLabel();pw.value="";gateSay("");draw();startLive();
+ }catch(e){
+  var c=String(e&&e.code||"");
+  gateSay(/wrong-password|invalid-credential|user-not-found/i.test(c)?"Wrong email or password.":
+   /invalid-email/i.test(c)?"That email address isn't valid.":
+   /too-many-requests/i.test(c)?"Too many attempts. Wait a few minutes and try again.":
+   /user-disabled/i.test(c)?"This account has been disabled. Ask your administrator.":
+   /network/i.test(c)?"Couldn't reach the server. Check your connection and try again.":
+   "Sign-in failed: "+String(e&&e.message||e).slice(0,140));
+ }finally{btn.disabled=false;btn.textContent="Sign in"}
+}
+(function(){
+ var f=document.getElementById("agForm"),s=document.getElementById("agShow"),p=document.getElementById("agPw");
+ if(f)f.addEventListener("submit",gateSignIn);
+ if(s&&p)s.addEventListener("click",function(){var h=p.type==="password";p.type=h?"text":"password";s.innerHTML=h?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 6.2A10.8 10.8 0 0 1 12 6c6.1 0 9.5 6 9.5 6a16 16 0 0 1-3 3.7M6.2 6.2C3.8 7.7 2.5 12 2.5 12s3.4 6 9.5 6c1 0 1.9-.2 2.7-.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>';s.setAttribute("aria-label",h?"Hide password":"Show password");s.setAttribute("title",h?"Hide password":"Show password")});
+})();
 
 /* ---------- Super-admin account manager ---------- */
 var AM={users:[],ch:[],edit:null,msg:""},FB2=null;
@@ -2722,7 +2811,7 @@ async function amClick(e){
   }
   if(act==="del"){
     var du=AM.users.find(function(x){return x.uid===id});if(!du)return;
-    if(!window.confirm("Remove "+(du.name||du.email)+"? They will no longer be able to open Chordbook."))return;
+    if(!window.confirm("Remove "+(du.name||du.email)+"? They will no longer be able to open REACH-OUT."))return;
     await FBDB.collection("users").doc(id).delete();AM.edit=null;await amLoad();amRender();amMsg("Access removed.");return;
   }
   }catch(er){amMsg(amErr(er))}
@@ -2958,20 +3047,20 @@ var deferredInstall=null;
 function isStandalone(){try{return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true}catch(e){return false}}
 function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
 function installHelp(){
-  if(isStandalone())return "Chordbook is already installed on this device.";
-  if(deferredInstall)return "Tap Install to add Chordbook to your home screen.";
+  if(isStandalone())return "REACH-OUT is already installed on this device.";
+  if(deferredInstall)return "Tap Install to add REACH-OUT to your home screen.";
   if(isIOS())return "On iPhone/iPad: open this page in Safari, tap the Share button, then choose Add to Home Screen.";
   return "If nothing pops up: open your browser menu (⋮) and choose Install app or Add to Home screen. Use Chrome and make sure the page is fully loaded first.";
 }
 function installBox(){
-  return accBox("install","Install app",'<p class="mut">Add Chordbook to your phone like a normal app, with its own icon and full-screen view.</p><div class="row"><button id="installApp" class="p"'+(isStandalone()?' disabled':'')+'>'+(isStandalone()?'Installed':'Install app')+'</button></div><p class="mut" id="installMsg">'+esc(installHelp())+'</p>');
+  return accBox("install","Install app",'<p class="mut">Add REACH-OUT to your phone like a normal app, with its own icon and full-screen view.</p><div class="row"><button id="installApp" class="p"'+(isStandalone()?' disabled':'')+'>'+(isStandalone()?'Installed':'Install app')+'</button></div><p class="mut" id="installMsg">'+esc(installHelp())+'</p>');
 }
 function updateInstallUI(){
   var m=document.getElementById("installMsg");if(m)m.textContent=installHelp();
   var b=document.getElementById("installApp");if(b&&isStandalone()){b.disabled=true;b.textContent="Installed"}
 }
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;updateInstallUI()});
-window.addEventListener("appinstalled",function(){deferredInstall=null;var m=document.getElementById("installMsg");if(m)m.textContent="Installed! Look for Chordbook on your home screen.";var b=document.getElementById("installApp");if(b){b.disabled=true;b.textContent="Installed"}});
+window.addEventListener("appinstalled",function(){deferredInstall=null;var m=document.getElementById("installMsg");if(m)m.textContent="Installed! Look for REACH-OUT on your home screen.";var b=document.getElementById("installApp");if(b){b.disabled=true;b.textContent="Installed"}});
 function bindInstall(){
   var b=document.getElementById("installApp");if(!b)return;
   b.onclick=async function(){
@@ -3956,7 +4045,7 @@ function musicSheetBox(){
   var out='';
   if(sheetProcessed){
     out+='<div class="import-field"><label for="sheetchart">Generated chart — review before creating</label><textarea id="sheetchart" class="paste-editor" spellcheck="false" placeholder="Review or edit the extracted chart here">'+esc(sheetDraft)+'</textarea></div>';
-    out+='<div class="import-actions"><button class="p" id="sheetcreate">Create draft in Chordbook</button></div>';
+    out+='<div class="import-actions"><button class="p" id="sheetcreate">Create draft in REACH-OUT</button></div>';
     if(sheetRaw)out+='<details><summary>Review raw OCR text</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto">'+esc(sheetRaw)+'</pre></details>';
   }
   var busy=sheetBusy;
@@ -4955,8 +5044,9 @@ function decorateVolta(){
     if(x.classList.contains("re"))open=false;
   });
 }
-function draw(){drawMain();try{if(mode!=="edit")decorateVolta()}catch(e){}syncPracticeBar()}
+function draw(){if(gateSync()){var _a=document.getElementById("app");if(_a)_a.innerHTML="";return}drawMain();try{if(mode!=="edit")decorateVolta()}catch(e){}syncPracticeBar()}
 function drawMain(){
+  if(gateSync()){var _g=document.getElementById("app");if(_g)_g.innerHTML="";return}
   if(view!=="song")window.__lastSongRendered=null;
   if(perfMode&&(view!=="song"||mode!=="view"||isCreatingSong||!song())){perfMode=false;perfFsExit()}
   document.documentElement.classList.toggle("perf-view",!!perfMode);
@@ -4974,7 +5064,7 @@ function drawMain(){
   if(view!=="list"){cloudOpen=false;sidebarOpen=false}
   document.body.style.overflow=(cloudOpen||addOpen||sidebarOpen||groupSongPickerOpen||groupsMgrOpen||gedit)?"hidden":"";
   if(view==="list"&&toolsPage){
-    var h='<div class="top"><button type="button" id="toolsExit" aria-label="Back to songs" title="Back to songs">←</button><div class="brand-stack"><h1>Chordbook</h1><div class="active-group-title" id="activeGroupTitle">Tools</div></div>'+appMenuBtn()+'</div>';
+    var h='<div class="top"><button type="button" id="toolsExit" aria-label="Back to songs" title="Back to songs">←</button><div class="brand-stack"><h1>REACH-OUT</h1><div class="active-group-title" id="activeGroupTitle">Tools</div></div>'+appMenuBtn()+'</div>';
     h+=tunerHomeHTML();
     if(cloudOpen)h+=modalHTML();
     h+=sidebarHTML();
@@ -4983,7 +5073,7 @@ function drawMain(){
     return;
   }
   if(view==="list"){
-    var h='<div class="top"><div class="brand-stack"><h1>Chordbook</h1></div>'+((canEditGroup(grp?gById(grp):null)&&!gedit&&!managing)?'<button type="button" id="editGroupTop" class="edit-group-top" aria-label="Manage group">Manage</button>':'')+fsBtn()+appMenuBtn()+'</div>';
+    var h='<div class="top"><div class="brand-stack"><h1>REACH-OUT</h1></div>'+((canEditGroup(grp?gById(grp):null)&&!gedit&&!managing)?'<button type="button" id="editGroupTop" class="edit-group-top" aria-label="Manage group">Manage</button>':'')+appMenuBtn()+'</div>';
     h+='<div class="mut" id="sync" style="margin:-4px 0 10px">'+esc(syncMsg)+'</div>';
     h+='<div class="sticky-tools">'+tagQRowHTML(qry)+groupBarHTML()+tagBarHTML()+'</div>';
     h+=allSortBarHTML()+gboxHTML()+groupNotesHTML()+'<div id="sl">'+listHTML()+'</div>';
@@ -5784,7 +5874,7 @@ window.addEventListener("popstate",function(e){
     if(now-lastHomeBack<2000){history.back();return}
     lastHomeBack=now;
     history.pushState({chordbook:current},"");
-    toast("Press back again to close Chordbook.",1800);
+    toast("Press back again to close REACH-OUT.",1800);
     return;
   }
   if(!target)return;
@@ -5903,21 +5993,21 @@ if("serviceWorker" in navigator)window.addEventListener("load",function(){naviga
  <div class="g"><div class="row"><button class="rb" id="sw_xJson"><i>{ }</i><span>Score (.json)</span></button><button class="rb" id="sw_xXml"><i>⇩</i><span>MusicXML + MIDI (.zip)</span></button><button class="rb" id="sw_xSvg"><i>◧</i><span>Pages (.svg)</span></button><button class="rb" id="sw_xPng"><i>▣</i><span>Pages (.png)</span></button></div><div class="gl">Export</div></div>
  <div class="g"><div class="row" style="align-items:center;color:var(--sw-mut);max-width:300px">Import accepts .json scores, MusicXML (.xml, .musicxml), compressed MusicXML (.mxl) and MIDI (.mid) files.</div><div class="gl">Info</div></div></div>
 <div class="pane on" id="sw_p-home">
- <div class="g"><div class="row"><button class="rb" id="sw_cp"><i>⧉</i><span>Copy</span></button><button class="rb" id="sw_ps"><i>⎘</i><span>Paste</span></button><button class="rb" id="sw_del"><i>⌫</i><span>Delete</span></button></div><div class="gl">Clipboard</div></div>
+ <div class="g"><div class="row"><button class="rb" id="sw_cp" title="Copy (Ctrl+C): the selected note, or in Select mode the selected measures"><i>⧉</i><span>Copy</span></button><button class="rb" id="sw_ps" title="Paste (Ctrl+V): the copied note after the selected one, or copied measures starting at the selected measure"><i>⎘</i><span>Paste</span></button><button class="rb" id="sw_del"><i>⌫</i><span>Delete</span></button></div><div class="gl">Clipboard</div></div>
  <div class="g"><div class="row"><button class="rb" id="sw_undo"><i>↶</i><span>Undo</span></button><button class="rb" id="sw_redo"><i>↷</i><span>Redo</span></button></div><div class="gl">History</div></div>
- <div class="g"><div class="row"><button class="rb" id="sw_mode" style="display:none"><i>✎</i><span>Note Input</span></button><button class="rb" data-tool="select" title="Select: click or drag across measures (Shift+click to extend), then set Key / Time for just those measures"><i>⬚</i><span>Select</span></button><button class="rb" data-tool="note" title="Note: click the staff or use the keyboard to enter notes"><i>✎</i><span>Note</span></button><button class="rb" data-tool="chord" title="Chords: click a note, type its chord symbol, Enter for the next note"><i>𝄪</i><span>Chords</span></button><button class="rb" data-tool="lyric" title="Lyrics: click a note, type its syllable, Enter for the next note"><i>♪</i><span>Lyrics</span></button></div><div class="gl">Tool</div></div>
+ <div class="g"><div class="row"><button class="rb" id="sw_mode" style="display:none"><i>✎</i><span>Note Input</span></button><button class="rb" data-tool="select" title="Select: click or drag across measures (Shift+click to extend), then set Key / Time for just those measures, or Copy and Paste them elsewhere"><i>⬚</i><span>Select</span></button><button class="rb" data-tool="note" title="Note: click the staff or use the keyboard to enter notes"><i>✎</i><span>Note</span></button><button class="rb" data-tool="chord" title="Chords: click a note, type its chord symbol, Enter for the next note"><i>𝄪</i><span>Chords</span></button><button class="rb" data-tool="lyric" title="Lyrics: click a note, type its syllable, Enter for the next note"><i>♪</i><span>Lyrics</span></button></div><div class="gl">Tool</div></div>
  <div class="g"><div class="row" style="align-items:center;gap:8px"><span id="sw_msl" style="min-width:104px;font-weight:600">Select measures</span><label>Key <select id="sw_msk" disabled><option>Cb</option><option>Gb</option><option>Db</option><option>Ab</option><option>Eb</option><option>Bb</option><option>F</option><option>C</option><option>G</option><option>D</option><option>A</option><option>E</option><option>B</option><option>F#</option><option>C#</option></select></label><label>Time <select id="sw_mst" disabled><option>4/4</option><option>3/4</option><option>2/4</option><option>5/4</option><option>6/4</option><option>2/2</option><option>3/2</option><option>3/8</option><option>5/8</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option></select></label></div><div class="gl">Selected measures only</div></div>
  <div class="g"><div class="row" style="align-items:center;gap:4px"><button class="rb" id="sw_tdn" style="min-width:40px"><i>−</i></button><span id="sw_trl" style="min-width:58px;text-align:center;font-weight:600">0 st</span><button class="rb" id="sw_tup" style="min-width:40px"><i>+</i></button></div><div class="gl">Transpose (semitones)</div></div>
  <div class="g"><div class="row" id="sw_lys"><button class="rb on" data-l="0"><i>●</i><span>Layer 1</span></button><button class="rb" data-l="1"><i style="color:#c2410c">●</i><span>Layer 2</span></button><button class="rb" data-l="2"><i style="color:#15803d">●</i><span>Layer 3</span></button><button class="rb" data-l="3"><i style="color:#7e22ce">●</i><span>Layer 4</span></button></div><div class="gl">Layers (voices)</div></div>
  <div class="g"><div class="row" style="align-items:center;gap:6px"><label>Bars <input type="number" id="sw_rf" min="1" value="1" style="width:56px"> to <input type="number" id="sw_rt" min="1" value="1" style="width:56px"></label><button class="rb" id="sw_rpt"><i>‖:</i><span>Repeat</span></button><button class="rb" id="sw_rclr"><i>✕</i><span>Clear</span></button></div><div class="gl">Repeat section</div></div>
  <div class="g"><div class="row"><button class="rb" id="sw_pd"><i>▼</i><span>Pitch down</span></button><button class="rb" id="sw_pu"><i>▲</i><span>Pitch up</span></button><button class="rb" id="sw_pv"><i>◀</i><span>Previous</span></button><button class="rb" id="sw_nx"><i>▶</i><span>Next</span></button></div><div class="gl">Selection</div></div></div>
 <div class="pane" id="sw_p-note">
- <div class="g"><div class="row"><button class="rb" data-tool="select" title="Select: click or drag across measures (Shift+click to extend), then set Key / Time for just those measures"><i>⬚</i><span>Select</span></button><button class="rb" data-tool="note" title="Note: click the staff or use the keyboard to enter notes"><i>✎</i><span>Note</span></button><button class="rb" data-tool="chord" title="Chords: click a note, type its chord symbol, Enter for the next note"><i>𝄪</i><span>Chords</span></button><button class="rb" data-tool="lyric" title="Lyrics: click a note, type its syllable, Enter for the next note"><i>♪</i><span>Lyrics</span></button></div><div class="gl">Tool</div></div>
+ <div class="g"><div class="row"><button class="rb" data-tool="select" title="Select: click or drag across measures (Shift+click to extend), then set Key / Time for just those measures, or Copy and Paste them elsewhere"><i>⬚</i><span>Select</span></button><button class="rb" data-tool="note" title="Note: click the staff or use the keyboard to enter notes"><i>✎</i><span>Note</span></button><button class="rb" data-tool="chord" title="Chords: click a note, type its chord symbol, Enter for the next note"><i>𝄪</i><span>Chords</span></button><button class="rb" data-tool="lyric" title="Lyrics: click a note, type its syllable, Enter for the next note"><i>♪</i><span>Lyrics</span></button></div><div class="gl">Tool</div></div>
  <div class="g"><div class="row" style="gap:10px;align-items:center"><label>Clef <select id="sw_clef"><option value="treble">Treble</option><option value="bass">Bass</option></select></label>
  <label>Key <select id="sw_key"><option>Cb</option><option>Gb</option><option>Db</option><option>Ab</option><option>Eb</option><option>Bb</option><option>F</option><option selected>C</option><option>G</option><option>D</option><option>A</option><option>E</option><option>B</option><option>F#</option><option>C#</option></select></label>
  <label>Time <select id="sw_ts"><option>4/4</option><option>3/4</option><option>2/4</option><option>5/4</option><option>6/4</option><option>2/2</option><option>3/2</option><option>3/8</option><option>5/8</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option></select></label>
  <label>Mode <select id="sw_kmode"><option value="major">Major</option><option value="minor">Minor</option></select></label></div><div class="gl">Clefs, Key &amp; Time Signatures</div></div>
- <div class="g"><div class="row" style="align-items:center;color:var(--sw-mut);max-width:380px">Use the Keypad on the right (or Shift+1–5, ., Shift+6 for an eighth-note triplet) to pick a duration, then click the staff to enter notes (or switch on Chord or Lyrics, click a note and type its chord symbol or syllable; Enter moves to the next note) &mdash; a faded preview note follows your mouse. Or type C D E F G A B to add notes, then press 2–9 to stack an interval above the current note (2 = second, 3 = third &hellip; 8 = octave, 9 = ninth). On the note just entered: + sharp, &minus; flat, N natural (press again to undo). R adds a rest of the current length, T ties. To stack notes into a chord on one layer, turn on Stack (K) &mdash; or hold Shift &mdash; and click above or below an existing note; click a stacked note again to remove it.</div><div class="gl">Keypad</div></div></div>
+ <div class="g"><div class="row" style="align-items:center;color:var(--sw-mut);max-width:380px">Use the Keypad on the right (or Shift+1–5, ., Shift+6 for a triplet) to pick a duration, then click the staff to enter notes (or switch on Chord or Lyrics, click a note and type its chord symbol or syllable; Enter moves to the next note) &mdash; a faded preview note follows your mouse. Or type C D E F G A B to add notes, then press 2–9 to stack an interval above the current note (2 = second, 3 = third &hellip; 8 = octave, 9 = ninth). On the note just entered: + sharp, &minus; flat, N natural (press again to undo). R adds a rest of the current length, T ties. To stack notes into a chord on one layer, turn on Stack (K) &mdash; or hold Shift &mdash; and click above or below an existing note; click a stacked note again to remove it.</div><div class="gl">Keypad</div></div></div>
 <div class="pane" id="sw_p-text">
  <div class="g"><div class="row" style="gap:8px;align-items:center"><label>Title <input class="t" id="sw_title"></label><label>Composer <input class="t" id="sw_comp"></label></div><div class="gl">Score Text</div></div>
  <div class="g"><div class="row"><button class="rb" id="sw_gl"><i>♪</i><span>Lyrics</span></button><button class="rb" id="sw_gc"><i>𝄪</i><span>Chord symbol</span></button></div><div class="gl">Notation Text</div></div></div>
@@ -5932,12 +6022,12 @@ if("serviceWorker" in navigator)window.addEventListener("load",function(){naviga
 <aside id="sw_side"><h3>Properties</h3><div class="bx"><span id="sw_info">Nothing selected</span><label style="flex-direction:column;align-items:stretch">Lyric (verse 1) <input id="sw_lyr" placeholder="syl-"></label><label style="flex-direction:column;align-items:stretch">Lyric 2 (verse 2) <input id="sw_lyr2" placeholder="syl-"></label><label style="flex-direction:column;align-items:stretch">Lyric 3 (verse 3) <input id="sw_lyr3" placeholder="syl-"></label><label style="flex-direction:column;align-items:stretch">Lyric 4 (verse 4) <input id="sw_lyr4" placeholder="syl-"></label><label style="flex-direction:column;align-items:stretch">Chord symbol <input id="sw_chd" placeholder="Am7, C/G"></label><label style="flex-direction:column;align-items:stretch">Section label (Verse, Chorus…) <input id="sw_sec" placeholder="Verse 1"></label><label style="flex-direction:column;align-items:stretch">Barline after this bar <select id="sw_bl"><option value="">Single</option><option value="double">Double</option><option value="final">Final (thin-thick)</option><option value="repend">Repeat end :‖</option><option value="dashed">Dashed</option></select></label><label><input type="checkbox" id="sw_rs" style="width:auto"> Start repeat ‖: before this bar</label><label style="flex-direction:column;align-items:stretch">Ending (volta) <select id="sw_vo"><option value="">None</option><option value="1">1st ending</option><option value="2">2nd ending</option><option value="3">3rd ending</option></select></label><label style="flex-direction:column;align-items:stretch">Key change at this bar <select id="sw_kc"><option value="">No change</option><option>Cb</option><option>Gb</option><option>Db</option><option>Ab</option><option>Eb</option><option>Bb</option><option>F</option><option>C</option><option>G</option><option>D</option><option>A</option><option>E</option><option>B</option><option>F#</option><option>C#</option></select></label></div>
 <h3>Keypad</h3><div class="kp"><div id="sw_accs"><button data-a="1"><b><svg class="gk" viewBox="50 -675 315 954" style="height:24.8px" aria-hidden="true"><path transform="scale(1 -1)" d="M365 24 319 6V-193L275 -209V-10L138 -63V-262L94 -279V-80L50 -96V0L94 17V262L50 245V341L94 358V589L138 606V376L275 429V659L319 675V446L365 464V366L319 348V104L365 122ZM275 88V332L138 279V34Z"/></svg></b><small>Sharp</small></button><button data-a="0"><b><svg class="gk" viewBox="56 -675 268 965" style="height:25.1px" aria-hidden="true"><path transform="scale(1 -1)" d="M324 -273 280 -290V3L56 -87V656L99 675V344L324 433ZM280 93V328L99 254V19Z"/></svg></b><small>Natural</small></button><button data-a="-1"><b><svg class="gk" viewBox="56 -802 273 836" style="height:21.7px" aria-hidden="true"><path transform="scale(1 -1)" d="M222 441Q275 441 302.0 408.0Q329 375 329 317Q329 273 299.5 234.0Q270 195 192.5 117.0Q115 39 56 -34V783L99 802V402Q148 441 222 441ZM232 308Q232 373 183 373Q159 373 134.5 358.5Q110 344 99 319V87Q159 155 195.5 214.5Q232 274 232 308Z"/></svg></b><small>Flat</small></button><button data-a="auto" class="on"><b>Auto</b><small>Key sig.</small></button></div>
 <div id="sw_durs"><button data-d="4"><b>𝅝</b><small>⇧1 Whole</small></button><button data-d="2"><b>𝅗𝅥</b><small>⇧2 Half</small></button><button data-d="1" class="on"><b>♩</b><small>⇧3 Quarter</small></button><button data-d=".5"><b>♪</b><small>⇧4 Eighth</small></button><button data-d=".25"><b>♬</b><small>⇧5 16th</small></button></div>
-<button id="sw_dot"><b>·</b><small>Dot (.)</small></button><button id="sw_trip" title="Eighth-note triplet: turn it on, then click the staff (or type a note letter) and all three notes appear at once, e.g. G A B; fix the other two afterwards. R turns the selected triplet note into a rest. It switches itself off after placing the triplet. In Select mode it turns the selected note into a triplet eighth. Shortcut: Shift+6"><b>³</b><small>Triplet (⇧6)</small></button><button id="sw_rest"><b>𝄽</b><small>Rest (R)</small></button><button id="sw_stk" title="Stack notes on top of an existing note (or hold Shift while clicking)"><b>𝄞</b><small>Stack (K)</small></button><button id="sw_tie"><b>⁀</b><small>Tie (T)</small></button><button id="sw_slur" title="Slur tool: click a note, then click another note to connect them (Esc to cancel). Click the same two notes again to remove the slur."><b>⌒</b><small id="sw_slurs">Slur (S)</small></button></div></aside></div>
+<button id="sw_dot"><b>·</b><small>Dot (.)</small></button><button id="sw_trip" title="Triplet (⇧6): highlight a note, then press this. The note becomes a triplet (half, quarter, eighth or 16th) and the next two slots of the triplet are filled with rests so you can see them; select a rest and type a note to fill it. Press it again on a triplet to remove it. With nothing highlighted it arms click-to-place triplets."><b>³</b><small>Triplet (⇧6)</small></button><button id="sw_rest"><b>𝄽</b><small>Rest (R)</small></button><button id="sw_stk" title="Stack notes on top of an existing note (or hold Shift while clicking)"><b>𝄞</b><small>Stack (K)</small></button><button id="sw_tie"><b>⁀</b><small>Tie (T)</small></button><button id="sw_slur" title="Slur tool: click a note, then click another note to connect them (Esc to cancel). Click the same two notes again to remove the slur."><b>⌒</b><small id="sw_slurs">Slur (S)</small></button></div></aside></div>
 <div id="sw_status"><span id="sw_st1">Bar 1</span><span id="sw_st2"></span><span id="sw_msg"></span><span class="sp"></span><button id="sw_play2">▶ Play</button></div>
 <input type="file" id="sw_imp" accept=".json,.xml,.musicxml,.mxl,.mid,.midi" hidden>
 </div>
 </div></div>
-<script>/* Score editor (notation), built into Chordbook */
+<script>/* Score editor (notation), built into REACH-OUT */
 (function(){
 
 
@@ -5958,17 +6048,18 @@ ev:[28,28,32,32,33,33,32].map((d,i)=>({d,a:null,dur:i==6?2:1,dot:false,rest:fals
 
 S=blank();bind();
 const TS=()=>S.ts.split('/').map(Number),BD=()=>S.clef=='treble'?30:18,NK=()=>Math.abs(KEYS[S.key]);
-/* Eighth-note triplet: e.tr=true on a plain (undotted) eighth event makes it last 2/3 of an eighth (1/3 beat), so three of them fill one beat. */
-const trp=e=>!!(e&&e.tr&&e.dur==.5&&!e.dot);
-const tripOn=()=>trip&&dur==.5&&!dot;
+/* Triplet: e.tr=true on a plain (undotted) half, quarter, eighth or 16th event makes it last 2/3 of its normal length, so three of them fit in the time of two (e.g. 3 quarters = 2 beats, 3 eighths = 1 beat). */
+const TRD=[2,1,.5,.25];
+const trp=e=>!!(e&&e.tr&&TRD.includes(e.dur)&&!e.dot);
+const tripOn=()=>trip&&TRD.includes(dur)&&!dot;
 const trf=()=>tripOn()?{tr:true}:{};
 /* Triplet block: clicking / typing a note in triplet mode creates all three notes at once, on d, d+1, d+2 (e.g. G A B). Near the top of the staff they step downwards instead. */
-function tripNotes(d,a,isRest){const bd=BD(),hi=bd+17,lo=bd-9,st=d+2>hi?-1:1;return [0,1,2].map(k=>({d:isRest?bd+4:Math.max(lo,Math.min(hi,d+st*k)),a:(k==0&&!isRest)?a:null,dur:.5,dot:false,tr:true,rest:!!isRest,chord:'',lyric:''}))}
+function tripNotes(d,a,isRest){const bd=BD(),hi=bd+17,lo=bd-9,st=d+2>hi?-1:1;return [0,1,2].map(k=>({d:isRest?bd+4:Math.max(lo,Math.min(hi,d+st*k)),a:(k==0&&!isRest)?a:null,dur:dur,dot:false,tr:true,rest:!!isRest,chord:'',lyric:''}))}
 /* In Note Input mode, picking a duration (or dot) right after a triplet must not rewrite the finished triplet note; use Select mode to change triplet notes. */
 const guardTr=()=>mode=='enter'&&!RO&&sel>=0&&!!S.ev[sel]&&tgroups(S.ev)[sel]!==undefined;
 const len=e=>e.dur*(e.dot?1.5:1)*(trp(e)?2/3:1);
 /* Triplet groups: consecutive triplet events of one layer are cut into groups of three. g[i]=0,1,2 for the position inside a COMPLETE group (a trailing incomplete group gets no bracket). */
-function tgroups(A){const g=[];let i=0;while(i<A.length){if(!trp(A[i])){i++;continue}let j=i;while(j<A.length&&trp(A[j]))j++;for(let k=i;k+2<j;k+=3){g[k]=0;g[k+1]=1;g[k+2]=2}i=j}return g}
+function tgroups(A){const g=[];let i=0;while(i<A.length){if(!trp(A[i])){i++;continue}let j=i;while(j<A.length&&trp(A[j])&&A[j].dur==A[i].dur)j++;for(let k=i;k+2<j;k+=3){g[k]=0;g[k+1]=1;g[k+2]=2}i=j}return g}
 /* Time signature per measure: a valid e.ts ("3/4") on the FIRST event of a measure changes the meter from that measure onward (until the next e.ts). S.ts is the opening meter. */
 const tsOk=t=>/^\d{1,2}\/\d{1,2}$/.test(t||'')&&+String(t).split('/')[0]>0&&+String(t).split('/')[1]>0;
 const tsCap=t=>{const p=String(t).split('/').map(Number);return p[0]*4/p[1]};
@@ -6098,7 +6189,7 @@ ${S.clef=='treble'?glyphSvg('treble',40,top+33,.066,'#1d1b18'):glyphSvg('bass',4
   }
   pg[pgOf(si)[0]]+=o});
  $('host').innerHTML=pg.map(x=>x+'</g></svg>').join('')}
-function panel(){const e=S.ev[sel];$('info').textContent=e?`#${sel+1} · ${e.rest?'Rest':pts(e).map(pname).join(' + ')} · ${trp(e)?'1/3 beat (triplet)':len(e)+' beat'+(len(e)==1?'':'s')}`:'Nothing selected';
+function panel(){const e=S.ev[sel];$('info').textContent=e?`#${sel+1} · ${e.rest?'Rest':pts(e).map(pname).join(' + ')} · ${trp(e)?(+len(e).toFixed(2))+' beat'+(len(e)==1?'':'s')+' (triplet)':len(e)+' beat'+(len(e)==1?'':'s')}`:'Nothing selected';
  $('lyr').value=e?e.lyric:'';$('lyr2').value=e?(e.lyric2||''):'';$('lyr3').value=e?(e.lyric3||''):'';$('lyr4').value=e?(e.lyric4||''):'';$('chd').value=e?e.chord:'';$('lyr').disabled=$('lyr2').disabled=$('lyr3').disabled=$('lyr4').disabled=$('chd').disabled=!e;
  document.querySelectorAll('#sw_durs button').forEach(b=>b.classList.toggle('on',+b.dataset.d==dur));
  document.querySelectorAll('#sw_accs button').forEach(b=>b.classList.toggle('on',b.dataset.a==(acc==null?'auto':acc)));
@@ -6162,12 +6253,31 @@ async function playGo(){const A=S.L[0];if(!A.length)return msg('Add notes to Lay
  if($('pc').checked)cs.forEach((c,j)=>{const end=j<cs.length-1?cs[j+1].t:t;chordNotes(c.c).forEach(m=>tone(m,c.t,Math.max(.1,end-c.t-.05),.07,'triangle',0))});
  timers.push(setTimeout(stop,ms+400))}
 $('play').onclick=play;
-document.querySelectorAll('#sw_durs button').forEach(b=>b.onclick=()=>{dur=+b.dataset.d;if(dur!=.5)trip=false;if(!guardTr())edit(e=>{e.dur=dur;if(dur!=.5)delete e.tr});panel()});
+document.querySelectorAll('#sw_durs button').forEach(b=>b.onclick=()=>{dur=+b.dataset.d;if(!TRD.includes(dur))trip=false;if(!guardTr())edit(e=>{e.dur=dur;if(!TRD.includes(dur))delete e.tr});panel()});
 document.querySelectorAll('#sw_accs button').forEach(b=>b.onclick=()=>{acc=b.dataset.a=='auto'?null:+b.dataset.a;edit(e=>e.a=acc);panel()});
 $('rest').onclick=()=>{rest=!rest;edit(e=>{e.rest=rest;if(rest)delete e.ex});panel()};
 $('stk').onclick=()=>{stack=!stack;panel()};
 $('dot').onclick=()=>{dot=!dot;if(dot)trip=false;if(!guardTr())edit(e=>{e.dot=dot;if(dot)delete e.tr});panel()};
-$('trip').onclick=()=>{trip=!trip;if(trip){dot=false;dur=.5}if(mode=='select')edit(e=>{if(trip){e.dur=.5;e.dot=false;e.tr=true}else delete e.tr});panel()};
+/* Triplet button: with a note highlighted it turns that note into a triplet (half, quarter, eighth or 16th) and fills the other two slots of the triplet with rests, so they are easy to spot and replace. The new group takes 2x the note's length and overwrites what follows, like placing a note does. Press it again on a triplet to remove it. With nothing highlighted it arms click-to-place triplet entry (three notes at once). */
+function tripConvert(){
+ const A=S.ev,e=A[sel];if(!e)return false;
+ if(trp(e)){
+  const g=tgroups(A)[sel];push();
+  if(g===undefined){delete e.tr;commit();msg('Triplet removed');return true}
+  const i0=sel-g,G=[A[i0],A[i0+1],A[i0+2]],f=G[0];
+  if(G[1].rest&&G[2].rest){delete f.tr;A.splice(i0+1,2,...restsOf(f.dur));sel=i0;commit();msg('Triplet removed');return true}
+  G.forEach(x=>delete x.tr);sel=i0;commit();msg('Triplet removed \u2014 the three notes now use their full length');return true}
+ if(e.dur>=4){msg('A whole note can\u2019t be made into a triplet \u2014 try a half note or shorter');return true}
+ let T=0;for(let k=0;k<sel;k++)T+=len(A[k]);
+ const f=JSON.parse(JSON.stringify(e));f.dot=false;f.tr=true;const bl=f.bl;delete f.bl;
+ const mk=()=>({d:BD()+4,a:null,dur:f.dur,dot:false,tr:true,rest:true,chord:'',lyric:''}),blk=[f,mk(),mk()];if(bl)blk[2].bl=bl;
+ const from=T+len(e),end=T+len(f)*3;let lost=0,t=0;A.forEach((x,k)=>{const a=t;t+=len(x);if(k>sel&&a>=from-1e-6&&a<end-1e-6&&!x.rest)lost++});
+ push();const idx=placeBlock(cl,T,blk);trip=false;sel=idx;commit();
+ msg('Triplet made \u2014 the next two slots are rests; select one and type a note to fill it'+(lost?' ('+lost+' following note'+(lost==1?'':'s')+' replaced \u2014 Undo to bring back)':''));return true}
+$('trip').onclick=()=>{
+ if(!RO&&!trip&&sel>=0&&S.ev[sel]&&tripConvert())return;
+ trip=!trip;if(trip){dot=false;if(!TRD.includes(dur))dur=.5}panel()};
+{const _pTr=panel;panel=function(){_pTr.apply(this,arguments);const e=S.ev[sel];$('trip').classList.toggle('on',!!trip||!!(e&&trp(e)))}}
 $('mode').onclick=()=>{mode=mode=='enter'?'select':'enter';panel()};
 $('undo').onclick=()=>{if(hist.length){fut.push(snap());restore(hist.pop())}};
 $('redo').onclick=()=>{if(fut.length){hist.push(snap());restore(fut.pop())}};
@@ -6193,7 +6303,7 @@ document.addEventListener('keydown',e=>{if(!swActive()||/INPUT|SELECT|TEXTAREA/.
  else if(k=='ArrowLeft'){sel=Math.max(0,sel-1);panel();render()}
  else if((k=='ArrowUp'||k=='ArrowDown')&&sel>=0){e.preventDefault();const s=(k=='ArrowUp'?1:-1)*(e.shiftKey?7:1);edit(n=>{shiftNote(n,s)});if(!S.ev[sel].rest)preview(S.ev[sel])}
  else if(k=='Delete'||k=='Backspace')$('del').click();
- else if(/^(Digit|Numpad)[1-5]$/.test(e.code||'')&&(e.shiftKey||e.code[0]=='N')){e.preventDefault();dur=[4,2,1,.5,.25][+e.code.slice(-1)-1];if(dur!=.5)trip=false;if(!guardTr())edit(n=>{n.dur=dur;if(dur!=.5)delete n.tr});panel()}
+ else if(/^(Digit|Numpad)[1-5]$/.test(e.code||'')&&(e.shiftKey||e.code[0]=='N')){e.preventDefault();dur=[4,2,1,.5,.25][+e.code.slice(-1)-1];if(!TRD.includes(dur))trip=false;if(!guardTr())edit(n=>{n.dur=dur;if(!TRD.includes(dur))delete n.tr});panel()}
  else if(e.code=='Numpad6'||(e.shiftKey&&e.code=='Digit6')){e.preventDefault();$('trip').click()}
  else if(k=='.'){$('dot').click()}else if((k=='r'||k=='R')&&(mode!='enter'||RO)){$('rest').click()}else if(k=='k'||k=='K'){$('stk').click()}});
 
@@ -6331,7 +6441,7 @@ $('host').addEventListener('click',ev=>{if(chordMode&&!RO)ev.stopImmediatePropag
 addEventListener('resize',chPlace);addEventListener('scroll',chPlace,true);
 
 /* ---- Tools: Select / Note / Chords / Lyrics (exactly one is active) + measure selection ---- */
-let msel=null,msDrag=false;
+let msel=null,msDrag=false,msIntent=false,mclip=null,lastCopy='note';
 const toolNow=()=>chordMode?chField:(slurMode?'slur':(mode=='select'?'select':'note'));
 function setTool(t){
  if(slurMode){slurMode=false;slurFrom=-1;slurClear()}
@@ -6361,11 +6471,45 @@ function msLoc(ev){const svEl=ev.target.closest&&ev.target.closest('svg');if(!sv
 /* The overlay is updated in place (no re-render) so the click that follows still reaches the note under the pointer. */
 $('host').addEventListener('mousedown',ev=>{
  if(RO||toolNow()!='select'||ev.button)return;const m=msLoc(ev);
- if(m==null){if(!ev.shiftKey&&msel){msel=null;msDraw();panel()}return}
- ev.preventDefault();msel=(ev.shiftKey&&msel)?{a:msel.a,b:m}:{a:m,b:m};msDrag=true;msDraw();panel()});
-document.addEventListener('mousemove',ev=>{if(!msDrag||!msel)return;const m=msLoc(ev);if(m==null||m===msel.b)return;msel.b=m;msDraw();panel()});
+ if(m==null){if(!ev.shiftKey&&msel){msel=null;msIntent=false;msDraw();panel()}return}
+ ev.preventDefault();msIntent=ev.shiftKey||!msNoteAt(ev);msel=(ev.shiftKey&&msel)?{a:msel.a,b:m}:{a:m,b:m};msDrag=true;msDraw();panel()});
+document.addEventListener('mousemove',ev=>{if(!msDrag||!msel)return;const m=msLoc(ev);if(m==null||m===msel.b)return;msel.b=m;msIntent=true;msDraw();panel()});
 document.addEventListener('mouseup',()=>{msDrag=false});
-document.addEventListener('keydown',e=>{if(e.key=='Escape'&&msel&&swActive()&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){msel=null;msDraw();panel()}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&msel&&swActive()&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){msel=null;msIntent=false;msDraw();panel()}});
+
+/* ---- Copy / paste whole measures (Select tool): drag or Shift+click to pick measures, Copy (Ctrl+C), then pick another measure and Paste (Ctrl+V). All four layers, notes, rests, chords, lyrics and ties come along; the pasted music replaces what was there, starting at the first selected measure. ---- */
+function msNoteAt(ev){const svEl=ev.target.closest&&ev.target.closest('svg');if(!svEl)return false;
+ const sv=svEl.getBoundingClientRect(),k=W/sv.width,x=(ev.clientX-sv.left)*k,y=(ev.clientY-sv.top)*k,pgI=+svEl.dataset.p,y0=pgI?P2:P1,si=(pgI?c1+(pgI-1)*c2:0)+Math.floor((y-y0)/SH);
+ if(y<y0||si<0||si>=sys.length||pgOf(si)[0]!==pgI)return false;return !!(sys[si].lay[cl]||[]).find(it=>Math.abs(it.x-x)<it.w/2)}
+const MKEYS=['ts','kc','rs','vo','sec','bl'];
+function msCopy(){
+ const r=msRange();if(!r)return false;
+ const A=S.L[0],R=r.R,E=1e-6,sumTo=k=>{let t=0;for(let j=0;j<k;j++)t+=len(A[j]);return t};
+ const t0=sumTo(R[r.a][0]),t1=sumTo(R[r.b][1]+1);
+ const layers=S.L.map(arr=>{const out=[];let t=0;
+  arr.forEach(e=>{const a=t,b=t+len(e);t=b;
+   if(b<=t0+E||a>=t1-E)return;
+   if(a>=t0-E&&b<=t1+E)out.push(JSON.parse(JSON.stringify(e)));
+   else out.push(...restsOf(Math.min(b,t1)-Math.max(a,t0)))});
+  out.forEach((e,i)=>{MKEYS.forEach(k=>delete e[k]);if(e.slur&&(i+e.slur>=out.length||i+e.slur<0))delete e.slur;if(i==out.length-1)delete e.tie});
+  return out});
+ mclip={layers,beats:t1-t0,n:r.b-r.a+1,ts:tsSeq()[r.a]};lastCopy='measure';
+ msg(r.a==r.b?'Copied measure '+(r.a+1):'Copied measures '+(r.a+1)+'\u2013'+(r.b+1)+' \u2014 now select where to paste');return true}
+function msPaste(){
+ const r=msRange();if(!r||!mclip)return false;
+ const A=S.L[0],R=r.R;let T=0;for(let j=0;j<R[r.a][0];j++)T+=len(A[j]);
+ push();
+ mclip.layers.forEach((blk,li)=>{
+  const copy=blk.map(e=>JSON.parse(JSON.stringify(e))),tot=copy.reduce((q,e)=>q+len(e),0);
+  if(mclip.beats-tot>.24)copy.push(...restsOf(mclip.beats-tot));
+  if(!copy.length)return;
+  if(li>0&&!S.L[li].length&&copy.every(e=>e.rest))return;
+  placeBlock(li,T,copy)});
+ sel=-1;commit();
+ const mb=mbars();msel={a:r.a,b:Math.min(mb.length-1,r.a+mclip.n-1)};msIntent=true;msDraw();panel();
+ const q=tsSeq()[r.a];
+ msg(mclip.n==1?'Pasted 1 measure at measure '+(r.a+1):'Pasted '+mclip.n+' measures at measure '+(r.a+1)+(q&&mclip.ts&&q!==mclip.ts?' \u2014 note: this part is '+q+', the copied measures were '+mclip.ts:''));
+ return true}
 
 /* Key for the selected measures only: set it on the first measure, drop markers inside, and restore the original key after the range. */
 function normKeys(){const A=S.L[0],R=mbars();let k=S.key;R.forEach(r=>{const f=A[r[0]];if(f&&f.kc&&KEYS.hasOwnProperty(f.kc)){if(f.kc===k)delete f.kc;else k=f.kc}})}
@@ -6409,8 +6553,8 @@ $('tg').onclick=()=>{const s=$('side');s.style.display=s.style.display=='none'?'
 $('gl').onclick=()=>{$('lyr').focus();$('lyr').select()};$('gc').onclick=()=>{$('chd').focus();$('chd').select()};
 $('pu').onclick=()=>edit(n=>{if(!n.rest)shiftNote(n,1)});$('pd').onclick=()=>edit(n=>{if(!n.rest)shiftNote(n,-1)});
 $('pv').onclick=()=>{sel=Math.max(0,sel-1);panel();render()};$('nx').onclick=()=>{sel=Math.min(S.ev.length-1,sel+1);panel();render()};
-let clip=null;$('cp').onclick=()=>{if(sel>=0){clip=JSON.stringify(S.ev[sel]);msg('Copied')}};
-$('ps').onclick=()=>{if(!clip)return;push();S.ev.splice(sel+1,0,JSON.parse(clip));sel++;commit()};
+let clip=null;$('cp').onclick=()=>{if(!RO&&toolNow()=='select'&&msIntent&&msRange()&&msCopy())return;if(sel>=0){clip=JSON.stringify(S.ev[sel]);lastCopy='note';msg('Copied')}};
+$('ps').onclick=()=>{if(lastCopy=='measure'&&mclip){if(RO)return;if(!(toolNow()=='select'&&msRange()))return msg('Pick the measure to paste at with the Select tool first');msPaste();return}if(!clip)return;push();S.ev.splice(sel+1,0,JSON.parse(clip));sel++;commit()};
 addEventListener('keydown',e=>{if(!swActive()||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||!(e.ctrlKey||e.metaKey))return;if(e.key=='c')$('cp').click();if(e.key=='v')$('ps').click()});
 async function saveFile(name,data){if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.download=name;document.body.appendChild(a);a.click();a.remove();return msg('Exported '+name)}try{const d=window.claude&&await claude.use('downloads');if(!d)return msg('Saving files isn’t available in this view');await d.save({filename:name,data});msg('Exported '+name)}catch(e){if(!e||e.code!='declined')msg('Export failed: '+(e&&e.message||e))}}
 const fname=()=>(S.title||'score').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')||'score';
@@ -6450,7 +6594,7 @@ function toXml(){const [nu,de]=TS(),cf=S.clef=='treble'?['G',2]:['F',4],capf=cap
     const pm=e.rest?0:midi(pn),ts_=!e.rest&&gi>0&&tiedFromP(gi,arr,pm),te=!e.rest&&e.tie&&(!arr[gi+1]||arr[gi+1].rest||hasP(arr[gi+1],pm)||!pts(e).some(z=>hasP(arr[gi+1],midi(z))));
     o+=`<duration>${Math.round(len(e)*12)}</duration>${ts_?'<tie type="stop"/>':''}${te?'<tie type="start"/>':''}<voice>${li+1}</voice><type>${TYPE[e.dur]}</type>${e.dot?'<dot/>':''}`;
     if(pn.a!=null&&!e.rest)o+=`<accidental>${{1:'sharp','-1':'flat',0:'natural'}[pn.a]}</accidental>`;
-    if(trp(e))o+='<time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes><normal-type>eighth</normal-type></time-modification>';
+    if(trp(e))o+='<time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes><normal-type>'+TYPE[e.dur]+'</normal-type></time-modification>';
     {let nt='';if(ts_)nt+='<tied type="stop"/>';if(te)nt+='<tied type="start"/>';if(!pk&&TG[li][gi]===0)nt+='<tuplet type="start" bracket="yes" number="1"/>';if(!pk&&TG[li][gi]===2)nt+='<tuplet type="stop" number="1"/>';if(!pk){(SE[li][gi]||[]).forEach(n=>nt+=`<slur type="stop" number="${n}"/>`);if(e.slur&&gi+e.slur<arr.length)nt+=`<slur type="start" number="${gi%6+1}"/>`}if(nt)o+=`<notations>${nt}</notations>`}
     if(!pk){if(e.lyric)o+=`<lyric number="1"><syllabic>single</syllabic><text>${esc(e.lyric)}</text></lyric>`;if(e.lyric2)o+=`<lyric number="2"><syllabic>single</syllabic><text>${esc(e.lyric2)}</text></lyric>`;if(e.lyric3)o+=`<lyric number="3"><syllabic>single</syllabic><text>${esc(e.lyric3)}</text></lyric>`;if(e.lyric4)o+=`<lyric number="4"><syllabic>single</syllabic><text>${esc(e.lyric4)}</text></lyric>`}o+='</note>'});ds+=Math.round(len(e)*12)});prev=ds});
   const le=LM[0][i]&&LM[0][i][LM[0][i].length-1];
@@ -6508,7 +6652,7 @@ function fromXml(t){const d=new DOMParser().parseFromString(t,'application/xml')
    const sf=tx(n,'staff');if(sf&&sf!='1')return;
    const v=tx(n,'voice')||'1';if(!(v in vm)){if(nv>=4)return;vm[v]=nv++}
    const li=vm[v],ev=o.L[li];pad(li,mst);
-   let qd=+tx(n,'duration')/dv,isTr=false;{const tm=q(n,'time-modification');if(tm&&+tx(tm,'actual-notes')==3&&+tx(tm,'normal-notes')==2){const k3=nearest(qd*1.5);if(DUR[k3][0]==.5&&!DUR[k3][1]){qd=.5;isTr=true}}}
+   let qd=+tx(n,'duration')/dv,isTr=false;{const tm=q(n,'time-modification');if(tm&&+tx(tm,'actual-notes')==3&&+tx(tm,'normal-notes')==2){const k3=nearest(qd*1.5);if(!DUR[k3][1]&&[2,1,.5,.25].includes(DUR[k3][0])){qd=DUR[k3][0];isTr=true}}}
    const k=nearest(qd),[du,dt]=DUR[k],f=li==0,e={d:0,a:null,dur:du,dot:!!dt,tr:isTr||undefined,rest:!!q(n,'rest'),chord:f?ch:'',lyric:lyX(n,0),lyric2:lyX(n,1),lyric3:lyX(n,2),lyric4:lyX(n,3),rs:f?(rsP||undefined):undefined,kc:f?(kcP||undefined):undefined};
    if(f){ch='';rsP=false;kcP=null;if(m0&&curVo)e.vo=curVo;m0=false}
    if(!e.rest){e.d=+tx(n,'octave')*7+L.indexOf(tx(n,'step'));e.a=+tx(n,'alter')||0}else e.d=o.clef=='treble'?34:22;
