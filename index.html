@@ -59,8 +59,8 @@ textarea{font-family:ui-monospace,Menlo,Consolas,monospace;min-height:210px;resi
 .settings-collapse .setting-panel{display:block;flex:1 1 auto;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;margin:0;padding:2px 18px calc(22px + env(safe-area-inset-bottom,0px));border:0;border-radius:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .settings-collapse.slider-dragging .setting-panel{visibility:hidden;background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .settings-collapse.slider-dragging .setting-field.sl-active{visibility:visible;border-radius:14px;background:color-mix(in srgb,var(--card) 94%,transparent);box-shadow:0 0 0 10px color-mix(in srgb,var(--card) 94%,transparent),0 10px 34px rgba(0,0,0,.28)}
-.settings-collapse.slider-dragging .setting-field.sl-active .setting-help{display:none}
-.settings-collapse.slider-dragging #scoreSizingAcc{display:none!important;visibility:hidden!important}
+.settings-collapse.slider-dragging .setting-field.sl-active .setting-help{visibility:hidden}
+.settings-collapse.slider-dragging #scoreSizingAcc{visibility:hidden!important;border-color:transparent!important;background:transparent!important}.settings-collapse.slider-dragging .sz-acc .sz-body{visibility:hidden!important}.settings-collapse.slider-dragging .setting-field.sl-active,.settings-collapse.slider-dragging .setting-field.sl-active input[type=range]{pointer-events:auto!important}.settings-collapse.slider-dragging .settings-collapse-inner,.settings-collapse.slider-dragging .setting-panel{transition:none!important}
 .settings-collapse .setting-chart-section{padding-top:0!important;padding-left:0;border-top:0!important;border-left:0}
 .setting-quick-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
 .setting-quick-head .setting-section-title{margin:0}
@@ -131,6 +131,8 @@ textarea{font-family:ui-monospace,Menlo,Consolas,monospace;min-height:210px;resi
 .settings-collapse.slider-dragging .sz-acc{visibility:hidden!important;pointer-events:none!important}.settings-collapse.slider-dragging .sz-acc .sz-inner{overflow:visible}
 .sz-switchrow{flex-direction:row;align-items:center;justify-content:space-between;gap:14px}
 .sz-switch-label label{font-weight:600}
+/* Show note names: toggle sits on the title line (the later .setting-field rule was forcing a column layout). */
+.setting-field.sz-switchrow{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:14px}.sz-switchrow .sz-switch-label{flex:1 1 auto;min-width:0}.sz-switchrow .sz-switch{align-self:flex-start;margin:-7px -5px 0 0}
 .sz-switch{flex:0 0 auto;min-height:0;padding:7px 5px;border:0;background:transparent;box-shadow:none;border-radius:10px;line-height:0}
 .sz-track{width:51px;height:31px;padding:2px;border-radius:99px;display:inline-flex;align-items:center;background:color-mix(in srgb,var(--mut) 35%,transparent);transition:background .3s var(--ease,ease)}
 .sz-track>span{width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:transform .3s var(--ease,ease)}
@@ -5045,7 +5047,7 @@ function drawMain(){
     var vCur=scoreViewOn(s)?"score":(standardMode?"standard":"chord");
     var vSel=vOpts.length<2?'':'<div class="view-select-wrap"><select id="viewSelect" class="view-select" aria-label="View">'+vOpts.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===vCur?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div>';
     h=h.slice(0,tempoAt)+((tempoBlock||vSel)?'<div class="song-meta-row">'+(tempoBlock||'<div></div>')+vSel+'</div>':'')+h.slice(tempoAt+tempoBlock.length);
-    if(vCur==="score"){var tabLayout=getDisplayPrefs(s).scoreLayout||"score";h+='<div class="setting-field" style="grid-column:1/-1"><label>Score layout</label><div class="chord-style-switch" id="scoreLayoutSwitch" role="group" aria-label="Score and tablature layout"><button type="button" data-score-layout="both" class="'+(tabLayout==="both"?'active':'')+'" aria-pressed="'+(tabLayout==="both"?'true':'false')+'">Score + Tabs</button><button type="button" data-score-layout="score" class="'+(tabLayout==="score"?'active':'')+'" aria-pressed="'+(tabLayout==="score"?'true':'false')+'">Score only</button><button type="button" data-score-layout="tabs" class="'+(tabLayout==="tabs"?'active':'')+'" aria-pressed="'+(tabLayout==="tabs"?'true':'false')+'">Tabs only</button></div><p class="setting-help">Guitar tablature uses standard tuning and favors positions within frets 1–5.</p></div>';if(tabLayout==="tabs"){var oct=getDisplayPrefs(s).scoreTabOctave||"0";h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreTabOctave">Tab octave</label><select id="scoreTabOctave"><option value="-12"'+(oct==="-12"?' selected':'')+'>Octave Lower</option><option value="0"'+(oct==="0"?' selected':'')+'>Standard</option><option value="12"'+(oct==="12"?' selected':'')+'>Octave Higher</option></select><p class="setting-help">Shifts tablature notes by one octave without changing the written score. Choose the position that keeps notes closer to frets 1–5.</p></div>';}var ssz=Math.round((getDisplayPrefs(s).scoreSize||defScoreSize())*100);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreSize">Note size <span id="scoreSizeVal" style="font-weight:500;color:var(--mut)">'+ssz+'%</span></label><input type="range" id="scoreSize" min="60" max="180" step="5" value="'+ssz+'" style="width:100%;min-height:32px"></div>';var ssp=Math.round((getDisplayPrefs(s).scoreSpacing||1)*100);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreSpacing">Note spacing <span id="scoreSpacingVal" style="font-weight:500;color:var(--mut)">'+ssp+'%</span></label><input type="range" id="scoreSpacing" min="60" max="200" step="5" value="'+ssp+'" style="width:100%;min-height:32px"></div>';var srg=Math.round((getDisplayPrefs(s).scoreRowGap||1)*100);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreRowGap">Row spacing <span id="scoreRowGapVal" style="font-weight:500;color:var(--mut)">'+srg+'%</span></label><input type="range" id="scoreRowGap" min="50" max="200" step="5" value="'+srg+'" style="width:100%;min-height:32px"><p class="setting-help">Space between each row of measures. Increase it if lyrics crowd the next row. Tabs-only view can be compacted down to 50%; Score + Tabs keeps a safe minimum to prevent collisions.</p></div>';h+='<div class="setting-field sz-acc'+(window.__szOpen?' open':'')+'" id="scoreSizingAcc" style="grid-column:1/-1"><button type="button" class="sz-head" aria-expanded="'+(window.__szOpen?'true':'false')+'"><b>Additional sizing</b><span class="sz-chev" aria-hidden="true"></span></button><div class="sz-body"><div class="sz-inner"><div class="sz-fields">';var pdp=getDisplayPrefs(s).scorePaper||"a4",PPL=[["a3","A3 (297 \u00D7 420 mm)"],["a4","A4 (210 \u00D7 297 mm)"],["a5","A5 (148 \u00D7 210 mm)"],["b4","B4 (250 \u00D7 353 mm)"],["b5","B5 (176 \u00D7 250 mm)"],["letter","Letter (8.5 \u00D7 11 in)"],["legal","Legal (8.5 \u00D7 14 in)"],["tabloid","Tabloid (11 \u00D7 17 in)"],["executive","Executive (7.25 \u00D7 10.5 in)"],["max","Max height (fit device screen)"],["custom","Custom size"]];h+='<div class="setting-field" style="grid-column:1/-1"><label for="scorePaper">Page size</label><select id="scorePaper">'+PPL.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===pdp?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div><div id="scoreCustomPaperFields" class="setting-field" style="grid-column:1/-1;display:'+(pdp==='custom'?'grid':'none')+';grid-template-columns:1fr 1fr;gap:12px"><div><label for="scorePaperWidth">Custom width (mm)</label><input type="number" id="scorePaperWidth" min="50" max="1000" step="1" value="'+(getDisplayPrefs(s).scorePaperWidth||210)+'" style="width:100%"></div><div><label for="scorePaperHeight">Custom height (mm)</label><input type="number" id="scorePaperHeight" min="50" max="1000" step="1" value="'+(getDisplayPrefs(s).scorePaperHeight||297)+'" style="width:100%"></div><p class="setting-help" style="grid-column:1/-1">Enter the page width and height in millimeters. The custom dimensions are saved with this song.</p></div>';var slb=Math.round(getDisplayPrefs(s).scoreLabelY||0);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreLabelY">Label height <span id="scoreLabelYVal" style="font-weight:500;color:var(--mut)">'+(slb>0?'+':'')+slb+'</span></label><input type="range" id="scoreLabelY" min="-15" max="80" step="1" value="'+slb+'" style="width:100%;min-height:32px"><p class="setting-help">Moves section labels such as Chorus up or down.</p></div>';var sly=Math.round(getDisplayPrefs(s).scoreLyricY||0);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreLyricY">Lyrics height <span id="scoreLyricYVal" style="font-weight:500;color:var(--mut)">'+(sly>0?'+':'')+sly+'</span></label><input type="range" id="scoreLyricY" min="-20" max="60" step="1" value="'+sly+'" style="width:100%;min-height:32px"><p class="setting-help">Moves the lyrics up or down under the notes.</p></div>';if(tabLayout==="both"){var stg=Math.round(getDisplayPrefs(s).scoreTabGap||0);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreTabGap">Staff \u2194 Tab spacing <span id="scoreTabGapVal" style="font-weight:500;color:var(--mut)">'+(stg>0?'+':'')+stg+'</span></label><input type="range" id="scoreTabGap" min="-80" max="80" step="1" value="'+stg+'" style="width:100%;min-height:32px"><p class="setting-help">Distance between the notation staff and the tab staff they are joined to, like a grand staff. Rows grow or shrink to match.</p></div>';}if(tabLayout!=="score"){var stz=Math.round((getDisplayPrefs(s).scoreTabSize||1)*100);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreTabSize">Tab number size <span id="scoreTabSizeVal" style="font-weight:500;color:var(--mut)">'+stz+'%</span></label><input type="range" id="scoreTabSize" min="60" max="200" step="5" value="'+stz+'" style="width:100%;min-height:32px"></div>';}h+='</div></div></div></div>';h+='<div class="setting-field sz-switchrow" style="grid-column:1/-1"><div class="sz-switch-label"><label id="scoreNamesLbl">Show note names</label><p class="setting-help">Writes the note letter (C, D, E\u2026) inside each notehead.</p></div><button type="button" id="scoreNamesSwitch" class="sz-switch'+(getDisplayPrefs(s).noteNames?' on':'')+'" role="switch" aria-labelledby="scoreNamesLbl" aria-checked="'+(getDisplayPrefs(s).noteNames?'true':'false')+'"><span class="sz-track"><span></span></span></button></div>';}
+    if(vCur==="score"){var tabLayout=getDisplayPrefs(s).scoreLayout||"score";h+='<div class="setting-field" style="grid-column:1/-1"><label>Score layout</label><div class="chord-style-switch" id="scoreLayoutSwitch" role="group" aria-label="Score and tablature layout"><button type="button" data-score-layout="score" class="'+(tabLayout==="score"?'active':'')+'" aria-pressed="'+(tabLayout==="score"?'true':'false')+'">Score only</button><button type="button" data-score-layout="tabs" class="'+(tabLayout==="tabs"?'active':'')+'" aria-pressed="'+(tabLayout==="tabs"?'true':'false')+'">Tabs only</button><button type="button" data-score-layout="both" class="'+(tabLayout==="both"?'active':'')+'" aria-pressed="'+(tabLayout==="both"?'true':'false')+'">Score + Tabs</button></div><p class="setting-help">Guitar tablature uses standard tuning and favors positions within frets 1–5.</p></div>';if(tabLayout==="tabs"){var oct=getDisplayPrefs(s).scoreTabOctave||"0";h+='<div class="setting-field" style="grid-column:1/-1"><label id="scoreTabOctaveLbl">Tab octave</label><div class="chord-style-switch" id="scoreTabOctave" role="group" aria-labelledby="scoreTabOctaveLbl"><button type="button" data-tab-octave="-12" class="'+(oct==="-12"?'active':'')+'" aria-pressed="'+(oct==="-12"?'true':'false')+'">Lower</button><button type="button" data-tab-octave="0" class="'+(oct==="0"?'active':'')+'" aria-pressed="'+(oct==="0"?'true':'false')+'">Standard</button><button type="button" data-tab-octave="12" class="'+(oct==="12"?'active':'')+'" aria-pressed="'+(oct==="12"?'true':'false')+'">Higher</button></div><p class="setting-help">Shifts tablature notes by one octave without changing the written score. Choose the position that keeps notes closer to frets 1–5.</p></div>';}var ssz=Math.round((getDisplayPrefs(s).scoreSize||defScoreSize())*100);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreSize">Note size <span id="scoreSizeVal" style="font-weight:500;color:var(--mut)">'+ssz+'%</span></label><input type="range" id="scoreSize" min="60" max="180" step="5" value="'+ssz+'" style="width:100%;min-height:32px"></div>';var ssp=Math.round((getDisplayPrefs(s).scoreSpacing||1)*100);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreSpacing">Note spacing <span id="scoreSpacingVal" style="font-weight:500;color:var(--mut)">'+ssp+'%</span></label><input type="range" id="scoreSpacing" min="60" max="200" step="5" value="'+ssp+'" style="width:100%;min-height:32px"></div>';var srg=Math.round((getDisplayPrefs(s).scoreRowGap||1)*100);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreRowGap">Row spacing <span id="scoreRowGapVal" style="font-weight:500;color:var(--mut)">'+srg+'%</span></label><input type="range" id="scoreRowGap" min="50" max="200" step="5" value="'+srg+'" style="width:100%;min-height:32px"><p class="setting-help">Space between each row of measures. Increase it if lyrics crowd the next row. Tabs-only view can be compacted down to 50%; Score + Tabs keeps a safe minimum to prevent collisions.</p></div>';h+='<div class="setting-field sz-acc'+(window.__szOpen?' open':'')+'" id="scoreSizingAcc" style="grid-column:1/-1"><button type="button" class="sz-head" aria-expanded="'+(window.__szOpen?'true':'false')+'"><b>Additional sizing</b><span class="sz-chev" aria-hidden="true"></span></button><div class="sz-body"><div class="sz-inner"><div class="sz-fields">';var pdp=getDisplayPrefs(s).scorePaper||"a4",PPL=[["a3","A3 (297 \u00D7 420 mm)"],["a4","A4 (210 \u00D7 297 mm)"],["a5","A5 (148 \u00D7 210 mm)"],["b4","B4 (250 \u00D7 353 mm)"],["b5","B5 (176 \u00D7 250 mm)"],["letter","Letter (8.5 \u00D7 11 in)"],["legal","Legal (8.5 \u00D7 14 in)"],["tabloid","Tabloid (11 \u00D7 17 in)"],["executive","Executive (7.25 \u00D7 10.5 in)"],["max","Max height (fit device screen)"],["custom","Custom size"]];h+='<div class="setting-field" style="grid-column:1/-1"><label for="scorePaper">Page size</label><select id="scorePaper">'+PPL.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===pdp?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div><div id="scoreCustomPaperFields" class="setting-field" style="grid-column:1/-1;display:'+(pdp==='custom'?'grid':'none')+';grid-template-columns:1fr 1fr;gap:12px"><div><label for="scorePaperWidth">Custom width (mm)</label><input type="number" id="scorePaperWidth" min="50" max="1000" step="1" value="'+(getDisplayPrefs(s).scorePaperWidth||210)+'" style="width:100%"></div><div><label for="scorePaperHeight">Custom height (mm)</label><input type="number" id="scorePaperHeight" min="50" max="1000" step="1" value="'+(getDisplayPrefs(s).scorePaperHeight||297)+'" style="width:100%"></div><p class="setting-help" style="grid-column:1/-1">Enter the page width and height in millimeters. The custom dimensions are saved with this song.</p></div>';var slb=Math.round(getDisplayPrefs(s).scoreLabelY||0);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreLabelY">Label height <span id="scoreLabelYVal" style="font-weight:500;color:var(--mut)">'+(slb>0?'+':'')+slb+'</span></label><input type="range" id="scoreLabelY" min="-15" max="80" step="1" value="'+slb+'" style="width:100%;min-height:32px"><p class="setting-help">Moves section labels such as Chorus up or down.</p></div>';var sly=Math.round(getDisplayPrefs(s).scoreLyricY||0);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreLyricY">Lyrics height <span id="scoreLyricYVal" style="font-weight:500;color:var(--mut)">'+(sly>0?'+':'')+sly+'</span></label><input type="range" id="scoreLyricY" min="-20" max="60" step="1" value="'+sly+'" style="width:100%;min-height:32px"><p class="setting-help">Moves the lyrics up or down under the notes.</p></div>';if(tabLayout==="both"){var stg=Math.round(getDisplayPrefs(s).scoreTabGap||0);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreTabGap">Staff \u2194 Tab spacing <span id="scoreTabGapVal" style="font-weight:500;color:var(--mut)">'+(stg>0?'+':'')+stg+'</span></label><input type="range" id="scoreTabGap" min="-80" max="80" step="1" value="'+stg+'" style="width:100%;min-height:32px"><p class="setting-help">Distance between the notation staff and the tab staff they are joined to, like a grand staff. Rows grow or shrink to match.</p></div>';}if(tabLayout!=="score"){var stz=Math.round((getDisplayPrefs(s).scoreTabSize||1)*100);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreTabSize">Tab number size <span id="scoreTabSizeVal" style="font-weight:500;color:var(--mut)">'+stz+'%</span></label><input type="range" id="scoreTabSize" min="60" max="200" step="5" value="'+stz+'" style="width:100%;min-height:32px"></div>';}h+='</div></div></div></div>';h+='<div class="setting-field sz-switchrow" style="grid-column:1/-1"><div class="sz-switch-label"><label id="scoreNamesLbl">Show note names</label><p class="setting-help">Writes the note letter (C, D, E\u2026) inside each notehead.</p></div><button type="button" id="scoreNamesSwitch" class="sz-switch'+(getDisplayPrefs(s).noteNames?' on':'')+'" role="switch" aria-labelledby="scoreNamesLbl" aria-checked="'+(getDisplayPrefs(s).noteNames?'true':'false')+'"><span class="sz-track"><span></span></span></button></div>';}
     if(vCur==="chord")h+='<div class="setting-field" style="grid-column:1/-1"><label>Chord view</label><div class="chord-style-switch" role="group" aria-label="Chord view"><button type="button" id="chordViewSimple" class="'+(effChordView(s)==="simple"?"active":"")+'" aria-pressed="'+(effChordView(s)==="simple"?'true':'false')+'">Simple</button><button type="button" id="chordViewStandard" class="'+(effChordView(s)==="standard"?"active":"")+'" aria-pressed="'+(effChordView(s)==="standard"?'true':'false')+'">Standard</button></div></div>';
     if(vCur==="chord")h+='<div class="setting-field"><label>Chord detail</label><div class="chord-style-switch" role="group" aria-label="Chord view detail"><button type="button" id="chordStyleStandard" class="'+(effChordStyle(s)==="standard"?"active":"")+'" aria-pressed="'+(effChordStyle(s)==="standard"?'true':'false')+'">Standard</button><button type="button" id="chordStyleDetailed" class="'+(effChordStyle(s)==="detailed"?"active":"")+'" aria-pressed="'+(effChordStyle(s)==="detailed"?'true':'false')+'">Detailed</button></div></div>';
     if(vCur==="chord")h+='<div class="setting-field"><label for="pl">Measures per row</label><select id="pl"><option value="auto"'+(shownBars==="auto"?' selected':'')+'>Auto</option><option value="line"'+(shownBars==="line"?' selected':'')+'>As written</option>'+[1,2,3,4,5,6,8].map(function(k){return '<option'+(k===shownBars?' selected':'')+'>'+k+'</option>'}).join('')+'</select></div>';
@@ -5127,7 +5129,7 @@ function end(){if(!cur)return;var f=cur.closest(".setting-field");if(f)f.classLi
 window.__sliderFloat=function(el){if(!el)return;el.addEventListener("pointerdown",function(){cur=el;var f=el.closest(".setting-field"),c=col();if(f)f.classList.add("sl-active");if(c)c.classList.add("slider-dragging");var b=document.getElementById("settingsBackdrop");if(b)b.classList.add("slider-dragging")});el.addEventListener("blur",end)};
 ["pointerup","pointercancel","touchend","touchcancel","mouseup"].forEach(function(t){window.addEventListener(t,end,true)})})()}
   var slayout=document.getElementById("scoreLayoutSwitch");if(slayout)slayout.querySelectorAll("button[data-score-layout]").forEach(function(b){b.onclick=function(){var v=b.getAttribute("data-score-layout");getDisplayPrefs(s).scoreLayout=v;saveDisplayPrefs();try{SW.setTabMode(v)}catch(e){}draw()}});
-  var sto=document.getElementById("scoreTabOctave");if(sto){sto.onchange=function(){var v=String(this.value);getDisplayPrefs(s).scoreTabOctave=v;SW.setTabOctave(+v);saveDisplayPrefs()}}
+  var sto=document.getElementById("scoreTabOctave");if(sto){sto.querySelectorAll("button[data-tab-octave]").forEach(function(b){b.onclick=function(){var v=String(b.getAttribute("data-tab-octave"));getDisplayPrefs(s).scoreTabOctave=v;SW.setTabOctave(+v);saveDisplayPrefs();sto.querySelectorAll("button[data-tab-octave]").forEach(function(o){var on=o===b;o.classList.toggle("active",on);o.setAttribute("aria-pressed",on?"true":"false")})}})}
   var ssp0=document.getElementById("scoreSpacing");if(ssp0){ssp0.oninput=function(){var v=(+this.value)/100,lb=document.getElementById("scoreSpacingVal");if(lb)lb.textContent=this.value+"%";getDisplayPrefs(s).scoreSpacing=v;SW.setSpacing(v)};ssp0.onchange=function(){saveDisplayPrefs()};window.__sliderFloat(ssp0)}
   var sacc=document.getElementById("scoreSizingAcc");if(sacc){var sh0=sacc.querySelector(".sz-head");if(sh0)sh0.onclick=function(){window.__szOpen=!window.__szOpen;sacc.classList.toggle("open",!!window.__szOpen);sh0.setAttribute("aria-expanded",window.__szOpen?"true":"false")}}
   var snsw=document.getElementById("scoreNamesSwitch");if(snsw){snsw.onclick=function(){var on=!getDisplayPrefs(s).noteNames;getDisplayPrefs(s).noteNames=on;snsw.classList.toggle("on",on);snsw.setAttribute("aria-checked",on?"true":"false");SW.setNames(on);saveDisplayPrefs()}}
@@ -5924,7 +5926,7 @@ if("serviceWorker" in navigator)window.addEventListener("load",function(){naviga
 <aside id="sw_side"><h3>Properties</h3><div class="bx"><span id="sw_info">Nothing selected</span><label style="flex-direction:column;align-items:stretch">Lyric (verse 1) <input id="sw_lyr" placeholder="syl-"></label><label style="flex-direction:column;align-items:stretch">Lyric 2 (verse 2) <input id="sw_lyr2" placeholder="syl-"></label><label style="flex-direction:column;align-items:stretch">Lyric 3 (verse 3) <input id="sw_lyr3" placeholder="syl-"></label><label style="flex-direction:column;align-items:stretch">Lyric 4 (verse 4) <input id="sw_lyr4" placeholder="syl-"></label><label style="flex-direction:column;align-items:stretch">Chord symbol <input id="sw_chd" placeholder="Am7, C/G"></label><label style="flex-direction:column;align-items:stretch">Section label (Verse, Chorus…) <input id="sw_sec" placeholder="Verse 1"></label><label style="flex-direction:column;align-items:stretch">Barline after this bar <select id="sw_bl"><option value="">Single</option><option value="double">Double</option><option value="final">Final (thin-thick)</option><option value="repend">Repeat end :‖</option><option value="dashed">Dashed</option></select></label><label><input type="checkbox" id="sw_rs" style="width:auto"> Start repeat ‖: before this bar</label><label style="flex-direction:column;align-items:stretch">Ending (volta) <select id="sw_vo"><option value="">None</option><option value="1">1st ending</option><option value="2">2nd ending</option><option value="3">3rd ending</option></select></label><label style="flex-direction:column;align-items:stretch">Key change at this bar <select id="sw_kc"><option value="">No change</option><option>Cb</option><option>Gb</option><option>Db</option><option>Ab</option><option>Eb</option><option>Bb</option><option>F</option><option>C</option><option>G</option><option>D</option><option>A</option><option>E</option><option>B</option><option>F#</option><option>C#</option></select></label></div>
 <h3>Keypad</h3><div class="kp"><div id="sw_accs"><button data-a="1"><b><svg class="gk" viewBox="50 -675 315 954" style="height:24.8px" aria-hidden="true"><path transform="scale(1 -1)" d="M365 24 319 6V-193L275 -209V-10L138 -63V-262L94 -279V-80L50 -96V0L94 17V262L50 245V341L94 358V589L138 606V376L275 429V659L319 675V446L365 464V366L319 348V104L365 122ZM275 88V332L138 279V34Z"/></svg></b><small>Sharp</small></button><button data-a="0"><b><svg class="gk" viewBox="56 -675 268 965" style="height:25.1px" aria-hidden="true"><path transform="scale(1 -1)" d="M324 -273 280 -290V3L56 -87V656L99 675V344L324 433ZM280 93V328L99 254V19Z"/></svg></b><small>Natural</small></button><button data-a="-1"><b><svg class="gk" viewBox="56 -802 273 836" style="height:21.7px" aria-hidden="true"><path transform="scale(1 -1)" d="M222 441Q275 441 302.0 408.0Q329 375 329 317Q329 273 299.5 234.0Q270 195 192.5 117.0Q115 39 56 -34V783L99 802V402Q148 441 222 441ZM232 308Q232 373 183 373Q159 373 134.5 358.5Q110 344 99 319V87Q159 155 195.5 214.5Q232 274 232 308Z"/></svg></b><small>Flat</small></button><button data-a="auto" class="on"><b>Auto</b><small>Key sig.</small></button></div>
 <div id="sw_durs"><button data-d="4"><b>𝅝</b><small>⇧1 Whole</small></button><button data-d="2"><b>𝅗𝅥</b><small>⇧2 Half</small></button><button data-d="1" class="on"><b>♩</b><small>⇧3 Quarter</small></button><button data-d=".5"><b>♪</b><small>⇧4 Eighth</small></button><button data-d=".25"><b>♬</b><small>⇧5 16th</small></button></div>
-<button id="sw_dot"><b>·</b><small>Dot (.)</small></button><button id="sw_rest"><b>𝄽</b><small>Rest (R)</small></button><button id="sw_stk" title="Stack notes on top of an existing note (or hold Shift while clicking)"><b>𝄞</b><small>Stack (K)</small></button><button id="sw_tie"><b>⁀</b><small>Tie (T)</small></button><button id="sw_slur"><b>⌒</b><small id="sw_slurs">Slur (S)</small></button></div></aside></div>
+<button id="sw_dot"><b>·</b><small>Dot (.)</small></button><button id="sw_rest"><b>𝄽</b><small>Rest (R)</small></button><button id="sw_stk" title="Stack notes on top of an existing note (or hold Shift while clicking)"><b>𝄞</b><small>Stack (K)</small></button><button id="sw_tie"><b>⁀</b><small>Tie (T)</small></button><button id="sw_slur" title="Slur tool: click a note, then click another note to connect them (Esc to cancel). Click the same two notes again to remove the slur."><b>⌒</b><small id="sw_slurs">Slur (S)</small></button></div></aside></div>
 <div id="sw_status"><span id="sw_st1">Bar 1</span><span id="sw_st2"></span><span id="sw_msg"></span><span class="sp"></span><button id="sw_play2">▶ Play</button></div>
 <input type="file" id="sw_imp" accept=".json,.xml,.musicxml,.mxl,.mid,.midi" hidden>
 </div>
@@ -5943,7 +5945,7 @@ const glyphSvg=(n,x,y,s,fill)=>`<path transform="translate(${x} ${y}) scale(${s}
 /* accidental centred on (x,y) (staff position); right=true puts its right edge at x instead */
 const accSvg=(k,x,y,fill,right)=>{const m=AM[k];return glyphSvg(k,(right?x-m.hw*AS:x)-m.cx*AS,y+m.cy*AS,AS,fill)};
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-let S,cl=0,dur=1,rest=false,dot=false,acc=null,stack=false,sel=-1,mode='enter',hist=[],fut=[],playing=false,timers=[],audio,pi=-1,sys=[];
+let S,cl=0,dur=1,rest=false,dot=false,acc=null,stack=false,sel=-1,slurMode=false,slurFrom=-1,slurLay=0,slurPt=null,mode='enter',hist=[],fut=[],playing=false,timers=[],audio,pi=-1,sys=[];
 const blank=()=>({title:'',composer:'',clef:'treble',key:'C',ts:'4/4',tempo:100,inst:'piano',ev:[]});
 const demo=()=>({title:'Twinkle, Twinkle',composer:'Trad.',clef:'treble',key:'C',ts:'4/4',tempo:100,inst:'piano',
 ev:[28,28,32,32,33,33,32].map((d,i)=>({d,a:null,dur:i==6?2:1,dot:false,rest:false,chord:{0:'C',4:'F',6:'C'}[i]||'',lyric:['Twin-','kle','twin-','kle','lit-','tle','star'][i]}))});
@@ -6089,11 +6091,12 @@ function panel(){const e=S.ev[sel];$('info').textContent=e?`#${sel+1} · ${e.res
 const snap=()=>JSON.stringify(S);
 function push(){hist.push(snap());fut=[];if(hist.length>100)hist.shift()}
 function commit(){swChanged();render();panel()}
-function restore(str){S=JSON.parse(str);bind();sel=Math.min(sel,S.ev.length-1);commit()}
+function restore(str){S=JSON.parse(str);slurFrom=-1;bind();sel=Math.min(sel,S.ev.length-1);commit()}
 function edit(f){if(sel<0)return;push();f(S.ev[sel]);commit()}
 $('host').onclick=ev=>{const svEl=ev.target.closest&&ev.target.closest('svg');if(!svEl)return;const pgI=+svEl.dataset.p,sv=svEl.getBoundingClientRect(),k=W/sv.width,x=(ev.clientX-sv.left)*k,y=(ev.clientY-sv.top)*k,y0=pgI?P2:P1,si=(pgI?c1+(pgI-1)*c2:0)+Math.floor((y-y0)/SH);
  if(y<y0||si<0||si>=sys.length||pgOf(si)[0]!==pgI)return;const s=sys[si],top=yTopOf(si),bd=BD(),its=s.lay[cl]||[];
  const hit=its.find(it=>Math.abs(it.x-x)<it.w/2),outside=y<top-18||y>top+58;
+ if(slurMode&&!RO){slurClick(hit&&y>=top-40&&y<=top+62?hit:null);return}
  if((stack||ev.shiftKey)&&mode=='enter'&&!rest&&!RO&&hit&&!hit.e.rest&&!outside){const d=Math.max(bd-9,Math.min(bd+17,Math.round(bd+(top+40-y)/5))),e=hit.e,P=pts(e);push();
   if(P.some(n=>n.d==d)){if(P.length<2){hist.pop();sel=hit.i;panel();render();return}
    if(e.d==d){const z=e.ex.shift();e.d=z.d;e.a=z.a}else e.ex=e.ex.filter(z=>z.d!=d);if(!e.ex.length)delete e.ex;sel=hit.i;commit();return}
@@ -6186,7 +6189,7 @@ let hv=null;
 function ghostClear(){const g=$('host').querySelector('.sw-ghost');if(g)g.remove()}
 function ghostAt(cx,cy,sh){
  ghostClear();
- if(RO||chordMode||mode!='enter'||playing||!sys||!sys.length)return;
+ if(RO||chordMode||slurMode||mode!='enter'||playing||!sys||!sys.length)return;
  for(const svEl of $('host').querySelectorAll('svg')){
   const sv=svEl.getBoundingClientRect();
   if(cx<sv.left||cx>sv.right||cy<sv.top||cy>sv.bottom)continue;
@@ -6238,7 +6241,7 @@ function kbHarmony(n){
  const d=dHi(e)+(n-1);if(d>BD()+17)return msg('That note would be above the staff range');
  push();(e.ex=e.ex||[]).push({d,a:acc});commit();preview(e)}
 document.addEventListener('keydown',e=>{
- if(!swActive()||RO||chordMode||mode!='enter'||e.repeat||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ if(!swActive()||RO||chordMode||slurMode||mode!='enter'||e.repeat||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
  const k=(e.key||'').toLowerCase();
  if(k.length==1&&NOTEKEY[k]!==undefined){e.preventDefault();kbNote(NOTEKEY[k]);return}
  if(k=='r'){e.preventDefault();e.stopImmediatePropagation();kbRest();return}
@@ -6262,34 +6265,39 @@ function chCommit(){if(chIdx<0)return;const e=S.ev[chIdx];if(!e)return;const v=c
 function chClose(save){if(chIdx<0)return;if(save)chCommit();chIdx=-1;chIn.style.display='none'}
 function chOpen(idx){if(!chordMode||RO||idx<0||idx>=S.ev.length)return chClose(true);if(chIdx>=0)chCommit();sel=idx;chIdx=idx;panel();render();chIn.value=S.ev[idx][chField]||'';chIn.placeholder=chField=='lyric'?'syl-':'Am7';chIn.setAttribute('aria-label',chField=='lyric'?'Lyric syllable':'Chord symbol');chIn.style.display='block';chPlace();chIn.focus();chIn.select()}
 function chStep(d){chCommit();const n=chIdx+d;if(n<0||n>=S.ev.length)return chClose(false);chOpen(n)}
+/* Lyrics: SPACE adds the continuation dash (same word) and moves to the next note. Tab/Enter just move on, Shift+Tab goes back. */
+function lyricDash(){
+ const syllable=chIn.value.replace(/\s+/g,'');
+ if(syllable){
+  chIn.value=syllable.endsWith('-')?syllable:syllable+'-';
+ }else if(chIdx>0){
+  chIn.value='';
+  const previous=S.ev[chIdx-1];
+  const current=S.ev[chIdx];
+  const previousLyric=(previous&&previous.lyric||'').trim();
+  if(previousLyric.endsWith('-')&&current&&!((current.lyric||'').trim())){
+   chCommit();
+   push();
+   previous.lyric=previousLyric.slice(0,-1).trimEnd();
+   current.lyric='-';
+   commit();
+   chIn.value='-';
+  }
+ }else chIn.value='';
+ chStep(1);
+}
 chIn.addEventListener('keydown',ev=>{
- if(ev.key=='Tab'){
+ if(chField=='lyric'&&(ev.key===' '||ev.code==='Space')&&!ev.shiftKey&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey){
+  ev.preventDefault();ev.stopPropagation();lyricDash();
+ }
+ else if(ev.key=='Tab'){
   ev.preventDefault();ev.stopPropagation();
-  if(chField=='lyric'&&!ev.shiftKey){
-   const syllable=chIn.value.trim();
-   if(syllable){
-    if(!syllable.endsWith('-'))chIn.value=syllable+'-';
-   }else if(chIdx>0){
-    // If the previous note has a trailing hyphen and this note is blank,
-    // move the hyphen onto this note to represent a sustained lyric.
-    const previous=S.ev[chIdx-1];
-    const current=S.ev[chIdx];
-    const previousLyric=(previous&&previous.lyric||'').trim();
-    if(previousLyric.endsWith('-')&&current&&!((current.lyric||'').trim())){
-     chCommit();
-     push();
-     previous.lyric=previousLyric.slice(0,-1).trimEnd();
-     current.lyric='-';
-     commit();
-     chIn.value='-';
-    }
-   }
-   chStep(1);
-  }else chStep(ev.shiftKey?-1:1);
+  chStep(ev.shiftKey?-1:1);
  }
  else if(ev.key=='Enter'){ev.preventDefault();ev.stopPropagation();chStep(1)}
  else if(ev.key=='Escape'){ev.preventDefault();ev.stopPropagation();chClose(false)}
  else ev.stopPropagation()});
+chIn.addEventListener('input',()=>{if(chField=='lyric'&&/\s/.test(chIn.value)){if(/\s$/.test(chIn.value)&&chIn.value.trim())lyricDash();else chIn.value=chIn.value.replace(/\s+/g,'')}});
 chIn.addEventListener('blur',()=>chClose(true));
 function setChordMode(v,f){if(v&&chordMode&&f&&f!==chField){chClose(true)}if(f)chField=f;chordMode=v;ghostClear();if(!v)chClose(true);else if(sel>=0&&!RO)chOpen(sel);panel()}
 /* capture-phase so the normal "click places a note" handler never sees these clicks */
@@ -6305,8 +6313,9 @@ addEventListener('resize',chPlace);addEventListener('scroll',chPlace,true);
 
 /* ---- Tools: Select / Note / Chords / Lyrics (exactly one is active) + measure selection ---- */
 let msel=null,msDrag=false;
-const toolNow=()=>chordMode?chField:(mode=='select'?'select':'note');
+const toolNow=()=>chordMode?chField:(slurMode?'slur':(mode=='select'?'select':'note'));
 function setTool(t){
+ if(slurMode){slurMode=false;slurFrom=-1;slurClear()}
  if(t=='chord'||t=='lyric'){msel=null;setChordMode(true,t);render();return}
  if(chordMode)setChordMode(false);
  mode=t=='select'?'select':'enter';
@@ -6462,6 +6471,9 @@ function fromXml(t){const d=new DOMParser().parseFromString(t,'application/xml')
  const pad=(li,to)=>{while(to-pos[li]>=.24){const k=[4,3,2,1.5,1,.75,.5,.25].find(v=>v<=to-pos[li]+1e-6),[du,dt]=DUR[k];o.L[li].push({d:o.clef=='treble'?34:22,a:null,dur:du,dot:!!dt,rest:true,chord:'',lyric:''});pos[li]+=k}};
  let pk0=0;const CAP=(p=>p[0]*4/p[1])(o.ts.split('/').map(Number));
  q(d,'part').querySelectorAll(':scope>measure').forEach(me=>{let rb=null;m0=true;hs=[];cur=0;i0=o.L[0].length;
+  /* Voice lanes are assigned per measure: a bar whose notes all use e.g. <voice>2</voice> still lands on the main line instead of becoming a second voice over a whole-bar rest. */
+  Object.keys(vm).forEach(k=>delete vm[k]);
+  [...new Set([...me.children].filter(n=>n.tagName=='note'&&!(tx(n,'staff')&&tx(n,'staff')!='1')).map(n=>tx(n,'voice')||'1'))].sort((a,b)=>(parseFloat(a)||0)-(parseFloat(b)||0)).slice(0,4).forEach((id,k)=>{vm[id]=k;if(k+1>nv)nv=k+1});
   [...me.children].forEach(n=>{const tg=n.tagName;
    if(tg=='backup'){cur-=(+tx(n,'duration')||0);return}
    if(tg=='note'&&!q(n,'chord')&&!q(n,'grace'))cur+=(+tx(n,'duration')||0);
@@ -6550,9 +6562,72 @@ function transpose(s){push();const mod=x=>((x%12)+12)%12,tk=k=>{const f=((KEYS[k
  S.L.flat().forEach(e=>{if(e.kc)e.kc=tk(e.kc)[1]});S.key=tk(S.key)[1];S.tr=(S.tr||0)+s;commit()}
 $('tup').onclick=()=>transpose(1);$('tdn').onclick=()=>transpose(-1);
 $('tie').onclick=()=>edit(n=>{if(!n.rest)n.tie=!n.tie});
-$('slur').onclick=()=>edit(n=>{const v=n.slur>=4?0:(n.slur||0)+1;if(v)n.slur=v;else delete n.slur});
+/* ---- Slur tool: click a note, then click another note. A curve follows the mouse after the first click. ---- */
+function slurClear(){const h=$('host');if(h)h.querySelectorAll('.sw-slurg').forEach(n=>n.remove())}
+function setSlurMode(v){
+ v=!!v;if(v===slurMode)return;
+ if(v){if(chordMode)setChordMode(false);mode='enter';msel=null;sel=-1;ghostClear();slurMode=true;slurFrom=-1;msg('Slur: click a note, then click the note where the slur ends (Esc to cancel)')}
+ else{slurMode=false;slurFrom=-1;slurClear()}
+ render();panel()}
+/* where the mouse is, in score coordinates, plus which system it is over */
+function slurLoc(cx,cy){
+ for(const svEl of $('host').querySelectorAll('svg')){
+  const r=svEl.getBoundingClientRect();
+  if(cx<r.left||cx>r.right||cy<r.top||cy>r.bottom)continue;
+  const pgI=+svEl.dataset.p,k=W/r.width,x=(cx-r.left)*k,y=(cy-r.top)*k,y0=pgI?P2:P1,si=(pgI?c1+(pgI-1)*c2:0)+Math.floor((y-y0)/SH);
+  if(y<y0||si<0||si>=sys.length||pgOf(si)[0]!==pgI)return null;
+  return{x,y,si}}
+ return null}
+function slurClick(hit){
+ if(!hit)return;
+ if(hit.e.rest){msg('A slur joins notes - click a note, not a rest');return}
+ if(slurFrom<0){
+  slurFrom=hit.i;slurLay=cl;sel=-1;
+  msg(S.ev[hit.i].slur?'Click another note to change where this slur ends, or its current end note to remove it (Esc to cancel)':'Now click the note where the slur ends (Esc to cancel)');
+  panel();slurDraw();return}
+ if(hit.i===slurFrom){slurFrom=-1;panel();slurDraw();msg('Slur cancelled');return}
+ const a=Math.min(slurFrom,hit.i),b=Math.max(slurFrom,hit.i),n=b-a;
+ push();
+ if(S.ev[a].slur===n){delete S.ev[a].slur;msg('Slur removed')}else{S.ev[a].slur=n;msg('Slur added')}
+ slurFrom=-1;sel=-1;commit()}
+function slurDraw(){
+ slurClear();
+ if(!slurMode||RO||!sys||!sys.length)return;
+ if(slurFrom>=S.ev.length||(slurFrom>=0&&slurLay!==cl))slurFrom=-1;
+ const bd=BD(),col=LC[cl]||LC[0],ac='var(--sw-acc,#2f5d50)',tp=si=>yTopOf(si);
+ const gOf=si=>{const sv=$('host').querySelector('svg[data-p="'+pgOf(si)[0]+'"]');return sv&&sv.querySelector(':scope > g')};
+ const put=(si,h)=>{const g=gOf(si);if(g)g.insertAdjacentHTML('beforeend','<g class="sw-slurg" pointer-events="none">'+h+'</g>')};
+ const ring=(si,it,op)=>put(si,`<ellipse cx="${it.x}" cy="${tp(si)+40-(it.e.d-bd)*5}" rx="10" ry="8" fill="${ac}" fill-opacity=".14" stroke="${ac}" stroke-width="2" stroke-opacity="${op}"/>`);
+ const lens=(x1,y1,x2,y2,ap,th)=>{const cy=2*ap-(y1+y2)/2,mx=(x1+x2)/2;return `<path d='M${x1} ${y1}Q${mx} ${cy} ${x2} ${y2}Q${mx} ${cy+(ap<y1?2*th:-2*th)} ${x1} ${y1}Z' fill='${col}' opacity='.6'/>`};
+ const loc=slurPt?slurLoc(slurPt.cx,slurPt.cy):null;
+ /* a note under the mouse (on the staff area of that system) */
+ const hov=loc&&loc.y>=tp(loc.si)-40&&loc.y<=tp(loc.si)+62?(sys[loc.si].lay[cl]||[]).find(it=>!it.e.rest&&Math.abs(it.x-loc.x)<it.w/2):null;
+ if(slurFrom<0){if(hov)ring(loc.si,hov,.55);return}
+ let si0=-1,st=null;
+ for(let si=0;si<sys.length&&!st;si++){const f=(sys[si].lay[cl]||[]).find(q=>q.i==slurFrom);if(f){si0=si;st=f}}
+ if(!st)return;
+ ring(si0,st,1);
+ const up=st.bm?st.bm.up:(st.fd!==undefined?st.fd:dMid(st.e)-bd<4),sd=up?1:-1,
+  edge=(si,it)=>tp(si)+40-((sd>0?dLo(it.e):dHi(it.e))-bd)*5+sd*9,
+  A={x:st.x,y:edge(si0,st),si:si0};
+ let B=null;
+ if(hov&&hov!==st){B={x:hov.x,y:edge(loc.si,hov),si:loc.si};ring(loc.si,hov,1)}
+ else if(loc)B={x:loc.x,y:loc.y,si:loc.si};
+ if(!B)return;
+ const Lf=(A.si<B.si||(A.si==B.si&&A.x<=B.x))?A:B,Rt=Lf===A?B:A,
+  ap=(y1,y2)=>sd>0?Math.max(y1,y2)+19:Math.min(y1,y2)-19;
+ if(Lf.si==Rt.si)put(Lf.si,lens(Lf.x,Lf.y,Rt.x,Rt.y,ap(Lf.y,Rt.y),2));
+ else{
+  const sm=si=>sys[si].ms,xe=si=>sm(si).length?sm(si)[sm(si).length-1].xe:W-40,xs=si=>sm(si).length?sm(si)[0].xs:110;
+  put(Lf.si,lens(Lf.x,Lf.y,xe(Lf.si),Lf.y,ap(Lf.y,Lf.y),2));
+  put(Rt.si,lens(xs(Rt.si),Rt.y,Rt.x,Rt.y,ap(Rt.y,Rt.y),2))}}
+$('host').addEventListener('pointermove',ev=>{if(!slurMode)return;slurPt={cx:ev.clientX,cy:ev.clientY};slurDraw()});
+$('host').addEventListener('pointerleave',()=>{slurPt=null;if(slurMode)slurDraw()});
+{const _rs=render;render=function(){_rs.apply(this,arguments);slurDraw()}}
+document.addEventListener('keydown',e=>{if(e.key!='Escape'||!slurMode||!swActive()||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(slurFrom>=0){slurFrom=-1;slurDraw();panel()}else setSlurMode(false)});
+$('slur').onclick=()=>setSlurMode(!slurMode);
 addEventListener('keydown',e=>{if(!swActive()||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey)return;if(e.key=='t')$('tie').click();if(e.key=='s')$('slur').click()});
-const _p2=panel;panel=function(){_p2();const e=S.ev[sel];$('tie').classList.toggle('on',!!(e&&e.tie));$('slur').classList.toggle('on',!!(e&&e.slur));$('slurs').textContent=e&&e.slur?'Slur · '+(e.slur+1)+' notes':'Slur (S)';$('trl').textContent=((S.tr||0)>0?'+':'')+(S.tr||0)+' st'};
+const _p2=panel;panel=function(){_p2();const e=S.ev[sel];$('tie').classList.toggle('on',!!(e&&e.tie));$('slur').classList.toggle('on',slurMode);$('slurs').textContent=slurMode?(slurFrom>=0?'Pick end note':'Pick 1st note'):'Slur (S)';$('trl').textContent=((S.tr||0)>0?'+':'')+(S.tr||0)+' st'};
 const KM={major:'',minor:'m',dominant:'7','major-seventh':'maj7','minor-seventh':'m7',diminished:'dim',augmented:'aug','diminished-seventh':'dim7','half-diminished':'m7b5','suspended-fourth':'sus4','suspended-second':'sus2','major-sixth':'6','minor-sixth':'m6','dominant-ninth':'9','minor-major':'m(maj7)','major-ninth':'maj9','minor-ninth':'m9','dominant-11th':'11','minor-11th':'m11','dominant-13th':'13','major-13th':'maj13','minor-13th':'m13','augmented-seventh':'7#5'};
 /* Convert jazz / symbolic chord suffixes from MusicXML into standard wording (CΔ7 -> Cmaj7, C-7 -> Cm7, Cø -> Cm7b5 ...) */
 function normKind(t,kv){
